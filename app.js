@@ -78,31 +78,146 @@ function indexPart(p) {
 }
 PARTS.forEach(indexPart);
 
-// ---------- evidence: v prohlížeči, volitelně sdílená přes server.py ----------
-const LS = { items:'lego-organizace-v1', custom:'lego-organizace-custom-v1', meta:'lego-organizace-meta-v1' };
+// ---------- evidence: v prohlížeči + sdílená přes soukromý GitHub repozitář (nebo server.py doma) ----------
+const LS = { items:'lego-organizace-v1', custom:'lego-organizace-custom-v1', meta:'lego-organizace-meta-v1', gh:'lego-organizace-github' };
 const readLS = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch { return {}; } };
 let store = readLS(LS.items), custom = readLS(LS.custom), meta = readLS(LS.meta), online = false;
 meta.owned ??= Object.fromEntries(SETS.map(s => [s.id, s.owned]));
 const saveLocal = () => { try { for (const [k, v] of [[LS.items, store], [LS.custom, custom], [LS.meta, meta]]) localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+// --- GitHub: evidence.json v soukromém repozitáři, přístup tokenem uloženým jen v tomto zařízení ---
+let gh = readLS(LS.gh); // { repo: 'vlastnik/nazev', token }
+const ghOn = () => !!(gh.repo && gh.token);
+const ghState = { last: null, error: null, busy: false };
+const pending = new Map(); // 'items:id' → { kind, id, value } – změny čekající na odeslání
+let ghTimer = null;
+const ghFetch = (url, opt = {}) => fetch('https://api.github.com/repos/' + gh.repo + url, { cache: 'no-store', ...opt,
+  headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + gh.token, 'X-GitHub-Api-Version': '2022-11-28', ...(opt.headers || {}) } });
+const ghError = st => ({ 401: 'neplatný nebo prošlý token', 403: 'token nemá právo zápisu (Contents: Read and write) nebo je vyčerpaný limit',
+  404: 'repozitář nenalezen – zkontroluj název a že token má k němu přístup' })[st] || 'GitHub vrátil chybu ' + st;
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
+function b64enc(str) {
+  const b = new TextEncoder().encode(str); let bin = '';
+  for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+async function ghRead() {
+  const r = await ghFetch('/contents/evidence.json?t=' + Date.now());
+  if (r.status === 404) {
+    const repo = await ghFetch('');
+    if (!repo.ok) throw new Error(ghError(repo.status));
+    return { data: { items: {}, custom: {}, meta: {} }, sha: null }; // repozitář je, soubor ještě ne
+  }
+  if (!r.ok) throw new Error(ghError(r.status));
+  const j = await r.json();
+  const data = JSON.parse(b64dec(j.content) || '{}');
+  for (const k of ['items', 'custom', 'meta']) data[k] ??= {};
+  return { data, sha: j.sha };
+}
+async function ghWrite(data, sha, message) {
+  const r = await ghFetch('/contents/evidence.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, content: b64enc(JSON.stringify(data, null, 1)), ...(sha ? { sha } : {}) }) });
+  if (r.status === 409 || r.status === 422) return null; // mezitím zapsalo jiné zařízení
+  if (!r.ok) throw new Error(ghError(r.status));
+  return true;
+}
+function applyTo(data, entries) {
+  for (const { kind, id, value } of entries) {
+    if (kind === 'meta') { data.meta[id] = value; continue; }
+    if (value == null) delete data[kind][id]; else data[kind][id] = value;
+  }
+}
+function adopt(data) {
+  store = data.items; custom = data.custom;
+  if (data.meta?.owned) meta.owned = data.meta.owned;
+  applyTo({ items: store, custom, meta }, [...pending.values()]); // neodeslané změny zůstanou vidět
+  saveLocal(); Object.values(custom).forEach(addCustom); byIdRefresh();
+  if (!$('.modal.open')) render();
+}
+async function ghFlush() {
+  if (!ghOn() || !pending.size) return;
+  if (ghState.busy) { ghTimer = setTimeout(ghFlush, 800); return; }
+  ghState.busy = true; renderSync();
+  const batch = [...pending.entries()];
+  try {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const { data, sha } = await ghRead();
+      applyTo(data, batch.map(([, e]) => e));
+      const n = batch.length;
+      if (await ghWrite(data, sha, `Evidence: ${n} ${n === 1 ? 'změna' : 'změn'} (${navigator.userAgent.includes('Mobile') ? 'telefon' : 'počítač'})`)) {
+        for (const [k, e] of batch) if (pending.get(k) === e) pending.delete(k);
+        ghState.last = new Date(); ghState.error = null;
+        adopt(data);
+        break;
+      }
+    }
+  } catch (e) { ghState.error = e.message; ghTimer = setTimeout(ghFlush, 15000); }
+  ghState.busy = false; renderSync();
+  if (pending.size && !ghState.error) ghTimer = setTimeout(ghFlush, 1500);
+}
+async function ghPull() {
+  if (!ghOn() || ghState.busy) return;
+  if (pending.size) return ghFlush(); // odeslání si stejně načte nejnovější verzi
+  try { adopt((await ghRead()).data); ghState.last = new Date(); ghState.error = null; }
+  catch (e) { ghState.error = e.message; }
+  renderSync();
+}
+async function ghConnect(repo, token) {
+  const prev = gh; gh = { repo: repo.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''), token: token.trim() };
+  try {
+    const { data, sha } = await ghRead();
+    const remoteEmpty = !Object.keys(data.items).length && !Object.keys(data.custom).length;
+    if (remoteEmpty && (Object.keys(store).length || Object.keys(custom).length)) {
+      // první připojení: nahraj evidenci z tohoto zařízení
+      if (!await ghWrite({ items: store, custom, meta }, sha, 'Evidence: první nahrání')) throw new Error('konflikt při zápisu, zkus znovu');
+    } else adopt(data);
+    try { localStorage.setItem(LS.gh, JSON.stringify(gh)); } catch {}
+    ghState.last = new Date(); ghState.error = null; renderSync();
+    return true;
+  } catch (e) { gh = prev; throw e; }
+}
+function ghDisconnect() { gh = {}; pending.clear(); try { localStorage.removeItem(LS.gh); } catch {} renderSync(); }
+function renderSync() {
+  const el = $('#syncState'); if (!el) return;
+  const t = d => d.toLocaleTimeString('cs', { hour: '2-digit', minute: '2-digit' });
+  el.textContent = !ghOn() ? (online ? ' · sdíleno přes server' : '')
+    : ghState.error ? ' · synchronizace selhala' : ghState.busy || pending.size ? ' · ukládám…' : ghState.last ? ' · uloženo ' + t(ghState.last) : '';
+  el.classList.toggle('err', !!(ghOn() && ghState.error));
+  if ($('#moreDlg.open')) refreshGhBox();
+}
+
+// --- server.py doma (sdílení v místní síti), když GitHub není nastavený ---
 const post = (kind, id, value) => online && fetch('api/' + kind, { method:'POST', headers:{ 'Content-Type':'application/json' },
   body: JSON.stringify({ id, value: value ?? null }) }).catch(() => {});
+function queue(kind, id, value) {
+  if (ghOn()) { pending.set(kind + ':' + id, { kind, id, value: value ?? null }); clearTimeout(ghTimer); ghTimer = setTimeout(ghFlush, 1500); renderSync(); }
+  else post(kind, id, value);
+}
 const postTimers = {};
-const saveItem = id => { saveLocal(); clearTimeout(postTimers[id]); postTimers[id] = setTimeout(() => post('items', id, store[id]), 400); };
-const saveMeta = () => { saveLocal(); post('meta', 'owned', meta.owned); };
-const saveAll = () => { saveLocal(); if (online) fetch('api/store', { method:'PUT', body: JSON.stringify({ items:store, custom, meta }) }).catch(() => {}); };
+const saveItem = id => { saveLocal(); clearTimeout(postTimers[id]); postTimers[id] = setTimeout(() => queue('items', id, store[id]), 400); };
+const saveMeta = () => { saveLocal(); queue('meta', 'owned', meta.owned); };
+async function saveAll() {
+  saveLocal();
+  if (ghOn()) { try { const { sha } = await ghRead(); await ghWrite({ items: store, custom, meta }, sha, 'Evidence: import ze souboru'); } catch (e) { ghState.error = e.message; } renderSync(); }
+  else if (online) fetch('api/store', { method:'PUT', body: JSON.stringify({ items:store, custom, meta }) }).catch(() => {});
+}
 async function sync() {
+  // server.py běží? (zpětná vazba, záložní rozpoznávání, sdílení doma)
   try {
     const r = await fetch('api/store', { cache:'no-store' });
     if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw 0;
     const d = await r.json();
     const first = !online; online = true;
-    // první spojení s prázdným serverem: nahraj tam, co je v prohlížeči
-    if (first && !Object.keys(d.items).length && !Object.keys(d.custom).length && (Object.keys(store).length || Object.keys(custom).length)) { saveAll(); return; }
-    store = d.items; custom = d.custom;
-    if (d.meta?.owned) meta.owned = d.meta.owned;
-    saveLocal(); Object.values(custom).forEach(addCustom);
-    if (!$('.modal.open')) render();
+    if (!ghOn()) {
+      if (first && !Object.keys(d.items).length && !Object.keys(d.custom).length && (Object.keys(store).length || Object.keys(custom).length)) { saveAll(); return; }
+      store = d.items; custom = d.custom;
+      if (d.meta?.owned) meta.owned = d.meta.owned;
+      saveLocal(); Object.values(custom).forEach(addCustom);
+      if (!$('.modal.open')) render();
+    }
   } catch { online = false; }
+  if (ghOn()) await ghPull();
+  renderSync();
 }
 const rec = p => store[p.id] || {};
 const setQty = p => Object.entries(p.sets).reduce((s, [id, n]) => s + n * (meta.owned[id] || 0), 0);
@@ -178,6 +293,7 @@ document.addEventListener('error', e => {
   im.replaceWith(ph);
 }, true);
 const byId = new Map(PARTS.map(p => [p.id, p]));
+function byIdRefresh() { for (const p of PARTS) if (!byId.has(p.id)) byId.set(p.id, p); }
 const getPart = id => byId.get(id) || PARTS.find(p => p.id === id);
 
 // ---------- výpis ----------
@@ -202,7 +318,8 @@ function render() {
   $('#more').hidden = list.length <= state.limit;
   $('#more').textContent = `Zobrazit další (${list.length - state.limit})`;
   const kinds = PARTS.filter(p => qtyOf(p) > 0);
-  $('#stats').textContent = `${list.length} dílků · mám ${kinds.length} druhů, ${kinds.reduce((s, p) => s + qtyOf(p), 0)} ks`;
+  $('#stats').innerHTML = `${list.length} dílků · mám ${kinds.length} druhů, ${kinds.reduce((s, p) => s + qtyOf(p), 0)} ks<span id="syncState"></span>`;
+  renderSync();
   $$('#grid [data-render]').forEach(el => thumbObserver.observe(el));
   renderFilters();
 }
@@ -860,7 +977,7 @@ function partForResult(it) {
   const m = catalogMatches(it.id);
   if (m.length) return m.find(p => qtyOf(p) > 0) || m[0];
   const c = { id: 'bl-' + it.id, bl: it.id, en: it.name, name: null, imgUrl: it.img_url, cat: 'ostatni' };
-  custom[c.id] = c; addCustom(c); byId.set(c.id, getPart(c.id)); saveLocal(); post('custom', c.id, c);
+  custom[c.id] = c; addCustom(c); byId.set(c.id, getPart(c.id)); saveLocal(); queue('custom', c.id, c);
   return getPart(c.id);
 }
 $('#camRes').addEventListener('click', e => {
@@ -1225,11 +1342,55 @@ function drawPhoneQr() {
   $('#phoneUrl').innerHTML = `Naskenuj fotoaparátem telefonu. Telefon musí být ve stejné Wi-Fi (nebo na hotspotu z tohoto počítače – <code>./hotspot.sh start</code>).<br><b>${esc(baseUrl)}</b>`;
 }
 $('#logoutBtn').onclick = () => { try { localStorage.removeItem(AUTH_KEY); } catch {} location.reload(); };
+// ---------- připojení ke sdílené evidenci ----------
+function refreshGhBox() {
+  const on = ghOn();
+  $('#ghForm').hidden = on; $('#ghActions').hidden = !on;
+  if (!on) { $('#ghRepo').value ||= window.APP_CONFIG?.dataRepo || ''; $('#ghQrRow').hidden = true; }
+  const t = d => d.toLocaleString('cs', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+  $('#ghStatus').innerHTML = !on
+    ? 'Zadej soukromý repozitář a token s právem <b>Contents: Read and write</b> jen k němu. Postup je v README.'
+    : `Připojeno k <b>${esc(gh.repo)}</b>. ` + (ghState.error ? `<span style="color:var(--accent)">Chyba: ${esc(ghState.error)}</span>`
+      : pending.size ? `Čeká na uložení: ${pending.size} změn.` : ghState.last ? `Naposledy synchronizováno ${t(ghState.last)}.` : '');
+}
+$('#ghConnectBtn').onclick = async () => {
+  const repo = $('#ghRepo').value, token = $('#ghToken').value;
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '')) || !token.trim()) {
+    $('#ghStatus').textContent = 'Vyplň repozitář ve tvaru vlastník/název a token.'; return;
+  }
+  $('#ghConnectBtn').disabled = true; $('#ghStatus').textContent = 'Připojuji…';
+  try { await ghConnect(repo, token); $('#ghToken').value = ''; refreshGhBox(); render(); }
+  catch (e) { $('#ghStatus').textContent = 'Nepodařilo se připojit: ' + e.message; }
+  $('#ghConnectBtn').disabled = false;
+};
+$('#ghSyncBtn').onclick = () => sync();
+$('#ghOffBtn').onclick = () => {
+  if (!confirm('Odpojit toto zařízení od sdílené evidence? Data v repozitáři zůstanou, tady zůstane poslední stav.')) return;
+  ghDisconnect(); refreshGhBox();
+};
+$('#ghQrBtn').onclick = () => {
+  // připojení se předá v části adresy za #, která se na server neposílá
+  const link = baseUrl + '#gh=' + btoa(JSON.stringify({ r: gh.repo, t: gh.token })).replace(/=+$/, '');
+  const qr = qrcode(0, 'L'); qr.addData(link); qr.make();
+  const c = $('#ghQr'), ctx = c.getContext('2d'), n = qr.getModuleCount(), m = Math.floor(c.width / (n + 4)), o = Math.floor((c.width - n * m) / 2);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = '#000';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) ctx.fillRect(o + x * m, o + y * m, m, m);
+  $('#ghQrRow').hidden = !$('#ghQrRow').hidden;
+};
+async function connectFromLink(b64) {
+  try {
+    const { r, t } = JSON.parse(atob(b64));
+    if (ghOn() && gh.repo === r && gh.token === t) return;
+    await ghConnect(r, t);
+    alert('Připojeno ke sdílené evidenci ' + r + '.');
+  } catch (e) { alert('Připojení z odkazu se nepodařilo: ' + e.message); }
+}
 function openMore() {
   $('#logoutRow').hidden = !PW_HASH;
-  refreshPwaInfo(); drawPhoneQr();
-  $('#syncInfo').textContent = online ? 'Evidence se sdílí přes místní server (server.py).'
-    : 'Evidence je uložená v tomto prohlížeči. Na jiné zařízení ji přeneseš exportem a importem.';
+  refreshPwaInfo(); drawPhoneQr(); refreshGhBox();
+  $('#syncInfo').textContent = ghOn() ? 'Evidence je sdílená přes GitHub. Export se hodí jako záloha.'
+    : online ? 'Evidence se sdílí přes místní server (server.py).'
+    : 'Evidence je jen v tomto prohlížeči. Pro sdílení připoj GitHub výše, nebo přenes export.';
   openModal($('#moreDlg'));
 }
 $('#exp').onclick = () => downloadBlob(new Blob([JSON.stringify({ items: store, custom, meta }, null, 1)], { type:'application/json' }),
@@ -1251,7 +1412,8 @@ function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (!h) return;
   history.replaceState(null, '', location.pathname); // aby Zpět nevracel na štítek
-  if (h === 'cam') openCam();
+  if (h.startsWith('gh=')) connectFromLink(h.slice(3));
+  else if (h === 'cam') openCam();
   else if (h === 'boxes') openBoxes();
   else if (h.startsWith('box=')) openBox(h.slice(4));
   else if (h.startsWith('case=')) openCase(h.slice(5));
@@ -1261,8 +1423,10 @@ function route() {
   else if (h.startsWith('part=')) { const p = getPart(h.slice(5)); if (p) openPart(p); }
 }
 addEventListener('hashchange', route);
-addEventListener('focus', () => online && sync());
-setInterval(() => online && document.visibilityState === 'visible' && sync(), 20000);
+addEventListener('focus', () => (online || ghOn()) && sync());
+addEventListener('online', () => ghOn() && ghFlush());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pending.size) { clearTimeout(ghTimer); ghFlush(); } });
+setInterval(() => (online || ghOn()) && document.visibilityState === 'visible' && sync(), 20000);
 
 render();
 sync().finally(route);

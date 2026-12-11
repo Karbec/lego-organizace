@@ -18,6 +18,20 @@ MASTERPIECE 45823, SUBMERGED 45826, UNEARTHED 45829). K tomu katalog ~800 dalš�
 Evidence (počty, krabičky, poznámky) se na GitHub Pages ukládá v prohlížeči daného zařízení.
 Mezi zařízeními ji přeneseš přes *⋯ → Export / Import*.
 
+### Sdílená evidence (soukromý GitHub repozitář)
+Evidence (počty, krabice, poznámky, vlastněné sady) se ukládá jako `evidence.json` do druhého, **soukromého**
+repozitáře. Každé zařízení se připojí tokenem, data nejsou veřejná.
+
+1. Na GitHubu založ soukromý repozitář, např. `lego-data` (stačí prázdný).
+2. *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*:
+   *Repository access: Only select repositories → `lego-data`*, *Permissions → Contents: Read and write*.
+3. Na stránce *⋯ → Sdílená evidence* zadej `tvuj-ucet/lego-data` a token a dej *Připojit*.
+   Evidence z tohoto zařízení se nahraje (pokud je repozitář prázdný).
+4. Do telefonu: *⋯ → Přenést do telefonu* a naskenuj QR kód.
+
+Změny se ukládají po pár sekundách; při souběžných úpravách z více zařízení se slučují po jednotlivých dílcích.
+Název repozitáře lze předvyplnit v `config.js` (`dataRepo`).
+
 ### Heslo
 ```bash
 python3 build/set_password.py        # nastaví heslo (uloží se jen jeho hash do config.js)

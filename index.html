@@ -231,6 +231,24 @@
 <div class="modal" id="moreDlg" role="dialog" aria-modal="true">
   <div class="sheet">
     <h2>Data</h2>
+    <h3>Sdílená evidence (GitHub)</h3>
+    <div class="muted" id="ghStatus"></div>
+    <div id="ghForm">
+      <div class="field"><label for="ghRepo">Soukromý repozitář (vlastník/název)</label><input id="ghRepo" placeholder="tvuj-ucet/lego-data" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      <div class="field"><label for="ghToken">Token</label><input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+      <button class="btn primary" id="ghConnectBtn"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Připojit</button>
+    </div>
+    <div class="row" id="ghActions" hidden>
+      <button class="btn" id="ghSyncBtn"><svg class="ic" aria-hidden="true"><use href="#i-rotate"/></svg>Synchronizovat</button>
+      <button class="btn" id="ghQrBtn"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Přenést do telefonu</button>
+      <button class="btn" id="ghOffBtn"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Odpojit</button>
+    </div>
+    <div class="row" id="ghQrRow" hidden style="align-items:flex-start">
+      <canvas id="ghQr" width="200" height="200" style="background:#fff;border-radius:8px"></canvas>
+      <div class="muted" style="flex:1;min-width:160px">Naskenuj fotoaparátem telefonu – stránka se otevře rovnou připojená.
+        QR obsahuje token, nikomu ho neukazuj.</div>
+    </div>
+    <h3>Záloha</h3>
     <div class="muted" id="syncInfo"></div>
     <div class="row">
       <button class="btn" id="exp"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Export evidence</button>
