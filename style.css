@@ -1,0 +1,188 @@
+/* Mobile first: základ je telefon, větší obrazovky přes min-width */
+:root{
+  --bg:#f4f5f7; --panel:#fff; --text:#1d2128; --muted:#667085; --line:#e3e6eb;
+  --accent:#d01012; --accent-ink:#fff; --chip:#eef0f3; --yellow:#ffcf00;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08); --viewer:#e9ecf1;
+  --ok:#16a34a; --safe-b:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417; --panel:#1b1e23; --text:#e8eaed; --muted:#9aa3af; --line:#2b3038;
+    --chip:#252a31; --shadow:none; --viewer:#23272e; --ok:#4ade80;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417; --panel:#1b1e23; --text:#e8eaed; --muted:#9aa3af; --line:#2b3038;
+  --chip:#252a31; --shadow:none; --viewer:#23272e; --ok:#4ade80;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.icon{min-width:44px;padding:8px}
+.muted{color:var(--muted);font-size:13px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.ic.sm{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.tabbar .ic{width:24px;height:24px}
+.camBtns .ic{width:24px;height:24px}
+
+/* hlavička */
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.top #q{order:3;flex-basis:100%}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;flex:1;white-space:nowrap;overflow:hidden}
+.logo i{width:24px;height:16px;background:var(--accent);border-radius:3px;position:relative;flex:none}
+.logo i::before,.logo i::after{content:"";position:absolute;top:-4px;width:7px;height:5px;background:var(--accent);border-radius:2px 2px 0 0}
+.logo i::before{left:3px}.logo i::after{right:3px}
+#q{width:100%;min-height:44px;padding:8px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#q:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+.filters::-webkit-scrollbar{display:none}
+.filters select{min-height:38px;border:1px solid var(--line);border-radius:999px;background:var(--chip);padding:4px 10px;flex:none;max-width:70vw}
+.stats{font-size:12px;color:var(--muted)}
+
+/* mřížka dílků */
+main{padding:12px 12px calc(96px + var(--safe-b));max-width:1500px;margin:0 auto}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;position:relative;text-align:left;min-width:0}
+.card:hover{border-color:var(--accent)}
+.thumb{aspect-ratio:4/3;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.ph{color:#98a2b3;font-size:12px;text-align:center;padding:4px}
+.card .nm{font-weight:600;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere}
+.card .meta{font-size:12px;color:var(--muted)}
+.badge{position:absolute;top:6px;right:6px;background:var(--yellow);color:#1d2128;font-weight:700;font-size:12px;padding:2px 7px;border-radius:999px}
+.loc{font-size:12px;background:var(--chip);border-radius:6px;padding:2px 6px;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--muted);text-align:center;padding:40px;grid-column:1/-1}
+#more{display:flex;margin:16px auto}
+
+/* spodní lišta (telefon) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + var(--safe-b))}
+.tabbar button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);min-height:48px;cursor:pointer}
+.tabbar button b{line-height:0;display:flex}
+.tabbar .cam b{background:var(--accent);color:#fff;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-22px;box-shadow:0 4px 12px rgba(208,16,18,.4)}
+.desk{display:none}
+
+/* okna: na telefonu přes celou obrazovku */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:20}
+.modal.open{display:flex}
+.sheet{background:var(--panel);width:100%;height:100%;overflow:auto;padding:16px 16px calc(16px + var(--safe-b));position:relative;display:flex;flex-direction:column;gap:14px}
+.sheet h2{margin:0;font-size:20px;padding-right:48px;line-height:1.25}
+.close{position:absolute;top:10px;right:10px;z-index:2}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.li{display:flex;gap:10px;align-items:center;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;width:100%}
+.li:last-child{border-bottom:0}
+.li:hover{background:var(--chip)}
+.li .im{width:56px;height:42px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.li .im img{max-width:100%;max-height:100%}
+.li .tx{flex:1;min-width:0}
+.li .tx b{display:block;font-size:14px;font-weight:600}
+.li .q{font-weight:700;white-space:nowrap}
+.boxes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.boxcard{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);cursor:pointer;text-align:left}
+.boxcard:hover{border-color:var(--accent)}
+.boxcard b{display:block;font-size:16px;margin-bottom:2px;overflow-wrap:anywhere}
+h3{margin:6px 0 0;font-size:15px;color:var(--muted)}
+
+/* detail dílku */
+.detail{padding:0;gap:0}
+#view{background:var(--viewer);position:relative;height:42vh;min-height:240px;flex:none}
+#view canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
+#vmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);pointer-events:none;text-align:center;padding:20px}
+#vmsg img{max-width:80%;max-height:80%;background:#fff;border-radius:10px}
+.vhint{position:absolute;left:10px;bottom:6px;font-size:11px;color:var(--muted)}
+.vtools{position:absolute;left:8px;top:8px;display:flex;gap:6px}
+.info{padding:16px 16px calc(16px + var(--safe-b));display:flex;flex-direction:column;gap:14px}
+.info h2{margin:0;font-size:20px;line-height:1.2}
+.en{color:var(--muted);font-size:13px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}
+dt{color:var(--muted)}dd{margin:0}
+.field label,.flabel{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+.field input,.field textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.qty{display:flex;gap:6px}
+.qty input{text-align:center;font-size:20px;font-weight:700}
+.qty .btn{min-width:56px;font-size:22px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:32px;height:32px;border-radius:8px;border:2px solid var(--line);cursor:pointer}
+.sw.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--panel) inset}
+.links a{color:var(--accent);font-size:14px;margin-right:12px}
+.saved{font-size:12px;color:var(--ok);min-height:16px}
+
+/* sady */
+.setrow{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:0}
+.setrow .tx{flex:1;min-width:0}
+.setrow .tx b{display:block}
+.setrow a,.muted a{color:var(--accent)}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper .btn{min-width:40px;min-height:40px;padding:0;font-size:20px}
+.stepper span{min-width:28px;text-align:center;font-weight:700;font-size:18px}
+
+/* štítky */
+.lblwrap{display:flex;gap:16px;flex-direction:column}
+#lblCanvas{background:#fff;border:1px dashed #98a2b3;image-rendering:pixelated;max-width:100%;align-self:center}
+.opts{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.opts label{display:flex;gap:8px;align-items:center;min-height:32px}
+
+/* rozpoznání */
+.camBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.camBtns .btn{padding:18px 10px;font-size:16px;text-align:center}
+#camPrev{max-width:100%;max-height:240px;border-radius:10px;align-self:center;display:none}
+#camVideo{width:100%;max-height:50vh;border-radius:10px;background:#000;display:none}
+.score{font-size:12px;color:var(--muted)}
+.tag{font-size:11px;background:var(--chip);border-radius:4px;padding:1px 5px;margin-left:4px}
+
+/* vstup heslem */
+#gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.gatebox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;width:min(360px,100%);display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.gatebox .logo{margin-bottom:8px}
+.gatebox label{font-size:13px;color:var(--muted)}
+.gatebox input{min-height:48px;padding:8px 12px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.gatebox .muted{color:var(--accent);min-height:18px}
+
+/* krabice + přihrádka */
+.loc2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.suggest{margin-top:8px;font-size:14px;background:var(--chip);border-radius:10px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.suggest .btn{min-height:34px;padding:4px 10px}
+.where{display:block;font-size:12px;color:var(--accent);margin-top:2px}
+
+/* přepínač režimu */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--chip);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:none;border-radius:8px;min-height:40px;font-size:13px;line-height:1.15;padding:4px;cursor:pointer;color:var(--muted);font-weight:600}
+.seg button.on{background:var(--panel);color:var(--text);box-shadow:var(--shadow)}
+
+/* hromadné rozpoznání */
+#camOverlay{max-width:100%;border-radius:10px;align-self:center}
+.mrow{cursor:default;align-items:flex-start}
+.mrow .im{width:64px;height:64px}
+.mrow select{width:100%;min-height:36px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px 6px;font-size:13px}
+.mrow input[type=checkbox]{width:22px;height:22px;margin-top:20px;flex:none}
+.mrow.off{opacity:.45}
+.mrow .num{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;text-align:center;line-height:20px;margin-right:6px}
+.multiFoot{display:flex;flex-direction:column;gap:10px;margin-top:12px;position:sticky;bottom:calc(-16px - var(--safe-b));background:var(--panel);padding:10px 0 calc(10px + var(--safe-b))}
+progress{width:100%;height:10px}
+
+/* tablet a počítač */
+@media (min-width:640px){
+  #grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+  .boxes{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .modal{align-items:center;justify-content:center;padding:24px}
+  .sheet{width:min(760px,100%);height:auto;max-height:100%;border-radius:14px;padding:20px}
+  .lblwrap{flex-direction:row;align-items:flex-start}
+  .opts{flex:1}
+}
+@media (min-width:900px){
+  header{padding:12px 16px}
+  .top{flex-wrap:nowrap}
+  .top #q{order:0;flex:1 1 auto;margin:0 8px}
+  .desk{display:inline-flex}
+  .tabbar{display:none}
+  main{padding-bottom:24px}
+  .sheet.detail{width:min(1100px,100%);display:grid;grid-template-columns:1.4fr 1fr;overflow:hidden;height:min(680px,100%)}
+  .detail #view{height:auto}
+  .detail .info{overflow:auto}
+}

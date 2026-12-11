@@ -1,0 +1,51 @@
+0 Technic Brick  4 x  6 with Open Centre  2 x  4 with Round Underside Studs
+0 Name: 32531b.dat
+0 Author: Massimo Maso [Sirio]
+0 !LDRAW_ORG Part UPDATE 2022-05
+0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+
+0 BFC CERTIFY CCW
+
+0 !KEYWORDS BrickLink 32531, Rebrickable 32531
+
+0 !HISTORY 2022-09-15 [PTadmin] Official Update 2022-05
+
+
+0 // Subparts
+
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 s__32531s01.dat
+1 16 0 0 0 -1 0 0 0 1 0 0 0 -1 s__32531s01.dat
+0 // Primitives
+1 16 0 12 0 60 0 0 0 12 0 0 0 40 p__box0.dat
+1 16 0 0 0 40 0 0 0 1 0 0 0 20 p__recte4.dat
+1 16 0 24 0 57 0 0 0 1 0 0 0 37 p__recte4.dat
+0 // Upper studs
+1 16 0 0 30 1 0 0 0 1 0 0 0 1 p__stug2-1x4.dat
+1 16 -50 0 0 1 0 0 0 1 0 0 0 1 p__stug2-4x1.dat
+1 16 50 0 0 1 0 0 0 1 0 0 0 1 p__stug2-4x1.dat
+1 16 0 0 -30 1 0 0 0 1 0 0 0 1 p__stug2-1x4.dat
+0 // Underside studs
+1 16 -20 18 30 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 0 18 30 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 20 18 30 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 -50 18 20 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 50 18 20 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 -50 18 0 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 50 18 0 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 -50 18 -20 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 50 18 -20 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 -20 18 -30 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 0 18 -30 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 20 18 -30 1 0 0 0 -1.5 0 0 0 1 p__stud3a.dat
+1 16 -20 18 30 1 0 0 0 1 0 0 0 1 p__cylj4x8.dat
+1 16 0 18 30 1 0 0 0 1 0 0 0 1 p__cylj4x8.dat
+1 16 20 18 30 1 0 0 0 1 0 0 0 1 p__cylj4x8.dat
+1 16 -50 18 20 0 0 1 0 1 0 -1 0 0 p__cylj4x8.dat
+1 16 50 18 20 0 0 1 0 1 0 -1 0 0 p__cylj4x8.dat
+1 16 -50 18 0 0 0 1 0 1 0 -1 0 0 p__cylj4x8.dat
+1 16 50 18 0 0 0 1 0 1 0 -1 0 0 p__cylj4x8.dat
+1 16 -50 18 -20 0 0 1 0 1 0 -1 0 0 p__cylj4x8.dat
+1 16 50 18 -20 0 0 1 0 1 0 -1 0 0 p__cylj4x8.dat
+1 16 -20 18 -30 1 0 0 0 1 0 0 0 1 p__cylj4x8.dat
+1 16 0 18 -30 1 0 0 0 1 0 0 0 1 p__cylj4x8.dat
+1 16 20 18 -30 1 0 0 0 1 0 0 0 1 p__cylj4x8.dat

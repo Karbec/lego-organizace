@@ -1,0 +1,10 @@
+# osobní evidence ze server.py
+evidence.json
+evidence.json.tmp
+# stažená knihovna LDraw (build/build.py)
+build/.cache/
+__pycache__/
+# zpětná vazba z telefonu (fotky, logy)
+feedback/
+# nastavení Claude Code
+.claude/

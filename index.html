@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d01012">
+<title>LEGO Organizace dílků</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+<script>
+  // deník chyb a varování pro zpětnou vazbu
+  window.__log = [];
+  (function () {
+    const push = (type, args) => { window.__log.push({ t: new Date().toISOString(), type, msg: args.map(a => a instanceof Error ? a.stack || a.message : typeof a === 'object' ? (() => { try { return JSON.stringify(a); } catch { return String(a); } })() : String(a)).join(' ').slice(0, 2000) }); if (window.__log.length > 200) window.__log.shift(); };
+    for (const k of ['error', 'warn']) { const o = console[k]; console[k] = (...a) => { push(k, a); o.apply(console, a); }; }
+    addEventListener('error', e => push('onerror', [e.message, (e.filename || '') + ':' + e.lineno]));
+    addEventListener('unhandledrejection', e => push('rejection', [e.reason]));
+  })();
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3"/><path d="M7 14h10v7H7z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="1"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-aperture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="top">
+    <div class="logo"><i></i>Moje LEGO dílky</div>
+    <input id="q" type="search" placeholder="Hledat název, číslo, krabičku…" autocomplete="off" enterkeyhint="search">
+    <button class="btn primary desk" data-act="cam"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Rozpoznat</button>
+    <button class="btn desk" data-act="boxes"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Krabičky</button>
+    <button class="btn desk" data-act="sets"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Moje sady</button>
+    <button class="btn icon" data-act="more" title="Další: export, import"><svg class="ic" aria-hidden="true"><use href="#i-dots"/></svg></button>
+  </div>
+  <div class="filters">
+    <select id="src" aria-label="Zdroj"></select>
+    <select id="cat" aria-label="Kategorie"></select>
+    <select id="sort" aria-label="Řazení">
+      <option value="cat">Řadit: kategorie</option>
+      <option value="name">Řadit: název</option>
+      <option value="qty">Řadit: počet</option>
+      <option value="loc">Řadit: krabička</option>
+    </select>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <div id="grid"></div>
+  <button class="btn" id="more">Zobrazit další</button>
+</main>
+
+<nav class="tabbar">
+  <button data-act="home"><b><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></b>Dílky</button>
+  <button data-act="boxes"><b><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></b>Krabičky</button>
+  <button data-act="cam" class="cam"><b><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></b>Rozpoznat</button>
+  <button data-act="sets"><b><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></b>Sady</button>
+</nav>
+
+<!-- detail dílku -->
+<div class="modal" id="partDlg" role="dialog" aria-modal="true">
+  <div class="sheet detail">
+    <div id="view">
+      <div id="vmsg">Načítám 3D model…</div>
+      <div class="vtools">
+        <button class="btn" id="rot" title="Automatické otáčení"><svg class="ic" aria-hidden="true"><use href="#i-rotate"/></svg></button>
+        <button class="btn" id="reset" title="Vycentrovat"><svg class="ic" aria-hidden="true"><use href="#i-focus"/></svg></button>
+      </div>
+      <div class="vhint">Táhni = otáčení · roztažení/kolečko = zoom</div>
+    </div>
+    <div class="info">
+      <div>
+        <h2 id="dName"></h2>
+        <div class="en" id="dEn"></div>
+      </div>
+      <div class="field">
+        <label for="dQty">Počet kusů, které mám</label>
+        <div class="qty">
+          <button class="btn" id="minus">−</button>
+          <input id="dQty" type="number" min="0" inputmode="numeric">
+          <button class="btn" id="plus">+</button>
+        </div>
+        <div class="muted" id="dQtyHint"></div>
+      </div>
+      <div class="field">
+        <div class="loc2">
+          <div><label for="dCase">Krabice</label><input id="dCase" list="cases" placeholder="např. Kufr Kolíky"></div>
+          <div><label for="dComp">Přihrádka</label><input id="dComp" list="comps" placeholder="např. Modré 3L"></div>
+        </div>
+        <datalist id="cases"></datalist><datalist id="comps"></datalist><datalist id="locs"></datalist>
+        <div class="suggest" id="dSuggest" hidden></div>
+      </div>
+      <div class="field">
+        <label for="dNote">Poznámka</label>
+        <textarea id="dNote" rows="2"></textarea>
+      </div>
+      <div class="saved" id="saved"></div>
+      <div class="row">
+        <button class="btn" id="dLabel"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Štítek</button>
+        <button class="btn" id="dBox" hidden><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Krabička</button>
+      </div>
+      <dl id="dMeta"></dl>
+      <div class="field">
+        <span class="flabel">Barva v 3D náhledu</span>
+        <div class="swatches" id="dColors"></div>
+      </div>
+      <div class="links" id="dLinks"></div>
+    </div>
+    <button class="btn icon close" data-close title="Zavřít"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- krabičky -->
+<div class="modal" id="boxDlg" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2 id="boxTitle">Krabičky</h2>
+    <div id="boxBody"></div>
+    <button class="btn icon close" data-close><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- moje sady -->
+<div class="modal" id="setDlg" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2>Moje sady</h2>
+    <div class="muted">Nastav, kolik kusů které sady máš. Počty dílků se z toho spočítají samy
+      (ručně upravený počet u dílku má přednost).</div>
+    <div id="setBody"></div>
+    <button class="btn icon close" data-close><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- štítek -->
+<div class="modal" id="lblDlg" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2>Štítek 30 × 20 mm</h2>
+    <div class="lblwrap">
+      <canvas id="lblCanvas"></canvas>
+      <div class="opts">
+        <label><input type="radio" name="lblMode" value="name" checked> QR + název</label>
+        <label><input type="radio" name="lblMode" value="list"> QR + zkrácený obsah</label>
+        <label><input type="checkbox" id="lblRot"> Otočit o 90°</label>
+        <div class="row">
+          <button class="btn primary" id="lblShare"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Sdílet do Katasymbolu</button>
+          <button class="btn" id="lblDown"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Stáhnout PNG</button>
+          <button class="btn" id="lblPrint"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Tisk</button>
+        </div>
+        <div class="muted">240 × 160 px = přesně 30 × 20 mm při 203 dpi (Katasymbol T50M Pro).
+          V aplikaci Katasymbol přidej obrázek na štítek 30 × 20 mm.</div>
+        <div class="muted" id="lblUrl" style="overflow-wrap:anywhere"></div>
+      </div>
+    </div>
+    <button class="btn icon close" data-close><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- rozpoznání dílku -->
+<div class="modal" id="camDlg" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2>Rozpoznat dílek</h2>
+    <div class="seg" id="camMode" role="tablist">
+      <button class="on" data-mode="one" role="tab">Jeden dílek</button>
+      <button data-mode="many" role="tab">Rozložené dílky</button>
+      <button data-mode="bin" role="tab">Obsah přihrádky</button>
+    </div>
+    <div class="camBtns">
+      <label class="btn primary">
+<svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Vyfotit<input type="file" accept="image/*" capture="environment" hidden data-cam></label>
+      <label class="btn">
+<svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Z galerie<input type="file" accept="image/*" hidden data-cam></label>
+    </div>
+    <button class="btn" id="liveBtn" hidden><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Živá kamera</button>
+    <video id="camVideo" playsinline muted></video>
+    <button class="btn primary" id="snapBtn" hidden><svg class="ic" aria-hidden="true"><use href="#i-aperture"/></svg>Vyfotit a rozpoznat</button>
+    <div class="muted"><span id="camTip">Tip: jeden dílek na světlém jednobarevném podkladu, ostře a zblízka.</span>
+      Fotka se pošle k rozpoznání službě Brickognize (brickognize.com).</div>
+    <img id="camPrev" alt="">
+    <canvas id="camOverlay" hidden></canvas>
+    <div id="camStatus" class="muted"></div>
+    <button class="btn" data-act="feedback"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Nefunguje to? Odeslat zpětnou vazbu</button>
+    <div id="camRes" class="list" hidden></div>
+    <div id="binRes" hidden>
+      <div class="list" id="binList"></div>
+      <div class="multiFoot">
+        <div class="loc2">
+          <div class="field"><label for="binCase">Krabice</label><input id="binCase" list="cases" placeholder="např. Kufr Kolíky"></div>
+          <div class="field"><label for="binComp">Přihrádka</label><input id="binComp" list="comps" placeholder="např. Modré 3L"></div>
+        </div>
+        <button class="btn primary" id="binSave"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span>Uložit jako obsah přihrádky</span></button>
+      </div>
+    </div>
+    <div id="multiRes" hidden>
+      <div class="list" id="multiList"></div>
+      <div class="multiFoot">
+        <div class="loc2">
+          <div class="field"><label for="multiCase">Krabice (nepovinné)</label><input id="multiCase" list="cases" placeholder="prázdné = podle návrhu"></div>
+          <div class="field"><label for="multiComp">Přihrádka</label><input id="multiComp" list="comps"></div>
+        </div>
+        <button class="btn primary" id="multiAdd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Přidat do evidence</span></button>
+      </div>
+    </div>
+    <button class="btn icon close" data-close><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- další -->
+<div class="modal" id="moreDlg" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2>Data</h2>
+    <div class="muted" id="syncInfo"></div>
+    <div class="row">
+      <button class="btn" id="exp"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Export evidence</button>
+      <button class="btn" id="imp"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Import evidence</button>
+      <input type="file" id="impf" accept=".json,application/json" hidden>
+    </div>
+    <div class="muted">Export je záloha i způsob, jak přenést evidenci mezi telefonem a počítačem.</div>
+    <div class="row"><button class="btn" data-act="feedback"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Odeslat zpětnou vazbu</button></div>
+    <div class="row" id="logoutRow" hidden><button class="btn" id="logoutBtn"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Odhlásit</button></div>
+    <h3>Otevřít v telefonu</h3>
+    <div class="row" style="align-items:flex-start"><canvas id="phoneQr" width="160" height="160" style="background:#fff;border-radius:8px"></canvas>
+      <div class="muted" id="phoneUrl" style="flex:1;min-width:160px;overflow-wrap:anywhere"></div></div>
+    <h3>Aplikace a offline</h3>
+    <div class="muted" id="pwaInfo"></div>
+    <div class="row">
+      <button class="btn primary" id="installBtn" hidden><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Nainstalovat aplikaci</button>
+      <button class="btn" id="offlineBtn" hidden><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Stáhnout 3D modely pro offline</button>
+      <button class="btn" id="offlineClear" hidden><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Smazat offline data</button>
+    </div>
+    <progress id="offlineProg" max="1" value="0" hidden></progress>
+    <button class="btn icon close" data-close><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- zpětná vazba -->
+<div class="modal" id="fbDlg" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2>Zpětná vazba</h2>
+    <div class="field"><label for="fbNote">Co se stalo nebo co nefunguje?</label>
+      <textarea id="fbNote" rows="4" placeholder="např. vyfotil jsem přihrádku s modrými kolíky a nic to nenašlo"></textarea></div>
+    <label class="row" style="font-size:15px"><input type="checkbox" id="fbPhotos" checked> <span id="fbPhotosLbl">Přiložit fotky z rozpoznávání</span></label>
+    <div class="muted">Odešle se i technický stav stránky: chyby, výsledky rozpoznávání, informace o prohlížeči a tvoje evidence.
+      Uloží se na počítač, na kterém běží server (složka <code>feedback/</code>).</div>
+    <button class="btn primary" id="fbSend"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Odeslat</button>
+    <div class="muted" id="fbStatus"></div>
+    <button class="btn icon close" data-close><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- vstup heslem -->
+<div id="gate" hidden>
+  <form class="gatebox" id="gateForm">
+    <div class="logo"><i></i>Moje LEGO dílky</div>
+    <label for="gatePw">Heslo</label>
+    <input id="gatePw" type="password" autocomplete="current-password" enterkeyhint="go" required>
+    <button class="btn primary" type="submit">Vstoupit</button>
+    <div class="muted" id="gateMsg"></div>
+  </form>
+</div>
+
+<script src="config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="data/parts.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

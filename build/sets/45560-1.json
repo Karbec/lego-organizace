@@ -1,0 +1,967 @@
+{
+ "set": "45560-1",
+ "name": "Education EV3 Expansion Set",
+ "year": 2013,
+ "source": "https://brickset.com/exportscripts/inventory/45560-1",
+ "parts": [
+  {
+   "part": "4032",
+   "name": "PLATE 2X2 ROUND",
+   "color": "Black",
+   "qty": 4,
+   "element": "403226"
+  },
+  {
+   "part": "44309",
+   "name": "TYRE NORMAL WIDE Ø43,2X22",
+   "color": "Black",
+   "qty": 2,
+   "element": "4184286"
+  },
+  {
+   "part": "2654",
+   "name": "SLIDE SHOE ROUND 2X2",
+   "color": "Black",
+   "qty": 2,
+   "element": "4278359"
+  },
+  {
+   "part": "24341",
+   "name": "TYRE LOW WIDE Ø24 X 14",
+   "color": "Black",
+   "qty": 2,
+   "element": "6132299"
+  },
+  {
+   "part": "3705",
+   "name": "CROSS AXLE 4M",
+   "color": "Black",
+   "qty": 5,
+   "element": "370526"
+  },
+  {
+   "part": "3706",
+   "name": "CROSS AXLE 6M",
+   "color": "Black",
+   "qty": 1,
+   "element": "370626"
+  },
+  {
+   "part": "3707",
+   "name": "CROSS AXLE 8M",
+   "color": "Black",
+   "qty": 1,
+   "element": "370726"
+  },
+  {
+   "part": "3708",
+   "name": "CROSS AXLE 12M",
+   "color": "Black",
+   "qty": 1,
+   "element": "370826"
+  },
+  {
+   "part": "3737",
+   "name": "CROSS AXLE 10M",
+   "color": "Black",
+   "qty": 1,
+   "element": "373726"
+  },
+  {
+   "part": "2780",
+   "name": "CONNECTOR PEG W. FRICTION",
+   "color": "Black",
+   "qty": 170,
+   "element": "4121715"
+  },
+  {
+   "part": "32270",
+   "name": "DOUBLE CONICAL WHEEL Z12 1M",
+   "color": "Black",
+   "qty": 2,
+   "element": "4177431"
+  },
+  {
+   "part": "64391",
+   "name": "RIGHT PANEL 3X7",
+   "color": "Black",
+   "qty": 2,
+   "element": "4541325"
+  },
+  {
+   "part": "64683",
+   "name": "LEFT PANEL 3X7",
+   "color": "Black",
+   "qty": 2,
+   "element": "4541924"
+  },
+  {
+   "part": "60484",
+   "name": "T-BEAM 3X3 W/HOLE Ø4.8",
+   "color": "Black",
+   "qty": 2,
+   "element": "4552347"
+  },
+  {
+   "part": "64393",
+   "name": "RIGHT PANEL 3X11",
+   "color": "Black",
+   "qty": 1,
+   "element": "4558731"
+  },
+  {
+   "part": "64680",
+   "name": "RIGHT PANEL 5X7",
+   "color": "Black",
+   "qty": 1,
+   "element": "4558740"
+  },
+  {
+   "part": "64681",
+   "name": "LEFT PANEL 3X11",
+   "color": "Black",
+   "qty": 1,
+   "element": "4558774"
+  },
+  {
+   "part": "64394",
+   "name": "LEFT PANEL 5X7",
+   "color": "Black",
+   "qty": 1,
+   "element": "4558775"
+  },
+  {
+   "part": "87086",
+   "name": "RIGHT PANEL 3X5",
+   "color": "Black",
+   "qty": 1,
+   "element": "4566249"
+  },
+  {
+   "part": "87080",
+   "name": "LEFT PANEL 3X5",
+   "color": "Black",
+   "qty": 1,
+   "element": "4566251"
+  },
+  {
+   "part": "57519",
+   "name": "Sprocket, ø40,7",
+   "color": "Black",
+   "qty": 2,
+   "element": "4582792"
+  },
+  {
+   "part": "50163",
+   "name": "TURNTABLE Ø4.85",
+   "color": "Black",
+   "qty": 1,
+   "element": "4624645"
+  },
+  {
+   "part": "11954",
+   "name": "BOWED PANEL 3X11X2 Ø4,85 (X19)",
+   "color": "Black",
+   "qty": 4,
+   "element": "6031916"
+  },
+  {
+   "part": "41897",
+   "name": "TYRE LOW WIDE Ø56 X 28",
+   "color": "Black",
+   "qty": 2,
+   "element": "6035364"
+  },
+  {
+   "part": "44771",
+   "name": "TYRE LOW WIDE Ø68,8 X 36",
+   "color": "Black",
+   "qty": 4,
+   "element": "6062225"
+  },
+  {
+   "part": "42128",
+   "name": "ANGLE ELEMENT, 157,5 DEGR. [3]",
+   "color": "Black",
+   "qty": 4,
+   "element": "6261386"
+  },
+  {
+   "part": "40147",
+   "name": "BEAM 1X2 W/CROSS AND HOLE",
+   "color": "Black",
+   "qty": 6,
+   "element": "6265091"
+  },
+  {
+   "part": "42155",
+   "name": "ANGLE ELEMENT, 90 DEGREES [6]",
+   "color": "Black",
+   "qty": 2,
+   "element": "6268905"
+  },
+  {
+   "part": "41488",
+   "name": "ANGLE ELEMENT, 112,5 DEGR. [5]",
+   "color": "Black",
+   "qty": 3,
+   "element": "6271346"
+  },
+  {
+   "part": "42134",
+   "name": "ANGLE ELEMENT, 180 DEGREES [2]",
+   "color": "Black",
+   "qty": 5,
+   "element": "6271869"
+  },
+  {
+   "part": "42142",
+   "name": "DOUBLE CROSS BLOCK",
+   "color": "Black",
+   "qty": 4,
+   "element": "6276951"
+  },
+  {
+   "part": "49137",
+   "name": "BEAM 3M Ø4.85 W. FORK",
+   "color": "Black",
+   "qty": 1,
+   "element": "6278412"
+  },
+  {
+   "part": "42149",
+   "name": "TECHNIC ANGULAR BEAM 4X6",
+   "color": "Black",
+   "qty": 2,
+   "element": "6279881"
+  },
+  {
+   "part": "42127",
+   "name": "ANGLE ELEMENT, 0 DEGREES [1]",
+   "color": "Black",
+   "qty": 6,
+   "element": "6284699"
+  },
+  {
+   "part": "53504",
+   "name": "RACK 13 M",
+   "color": "Black",
+   "qty": 2,
+   "element": "6302830"
+  },
+  {
+   "part": "61408",
+   "name": "2X1X3 STEERING KNUCKLE ARM",
+   "color": "Black",
+   "qty": 1,
+   "element": "6313520"
+  },
+  {
+   "part": "65098",
+   "name": "MODULE BUSH",
+   "color": "Black",
+   "qty": 4,
+   "element": "6315899"
+  },
+  {
+   "part": "42479",
+   "name": "TRACK ELEMENT, 5x1,5",
+   "color": "Black",
+   "qty": 5,
+   "element": "6325504"
+  },
+  {
+   "part": "44864",
+   "name": "LEVER 5M",
+   "color": "Black",
+   "qty": 4,
+   "element": "6327028"
+  },
+  {
+   "part": "42135",
+   "name": "CATCH W. CROSS HOLE",
+   "color": "Black",
+   "qty": 22,
+   "element": "6331716"
+  },
+  {
+   "part": "44862",
+   "name": "TECHNIC LEVER 2M",
+   "color": "Black",
+   "qty": 2,
+   "element": "6338428"
+  },
+  {
+   "part": "66906",
+   "name": "BALL WITH FRICTION SNAP",
+   "color": "Black",
+   "qty": 8,
+   "element": "6344752"
+  },
+  {
+   "part": "18575",
+   "name": "DOUBLE CONICAL WHEEL Z20 1M",
+   "color": "Black",
+   "qty": 1,
+   "element": "6346535"
+  },
+  {
+   "part": "6538",
+   "name": "CROSS AXLE, EXTENSION M/3 RIBS",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "4207456"
+  },
+  {
+   "part": "6589",
+   "name": "CONICAL WHEEL Z12",
+   "color": "Brick Yellow",
+   "qty": 3,
+   "element": "4565452"
+  },
+  {
+   "part": "6562",
+   "name": "CONNECTOR PEG/CROSS AXLE",
+   "color": "Brick Yellow",
+   "qty": 6,
+   "element": "4666579"
+  },
+  {
+   "part": "99008",
+   "name": "KRYDSAKSEL M/STOP 4M",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "4666999"
+  },
+  {
+   "part": "32002",
+   "name": "1 1/2 M CONNECTING BUSH",
+   "color": "Brick Yellow",
+   "qty": 6,
+   "element": "6013938"
+  },
+  {
+   "part": "32198",
+   "name": "BEVEL GEAR Z20",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "6031962"
+  },
+  {
+   "part": "39888",
+   "name": "3M CONNECTOR PEG",
+   "color": "Brick Yellow",
+   "qty": 14,
+   "element": "6321305"
+  },
+  {
+   "part": "43093",
+   "name": "CONN.BUSH W.FRIC./CROSSALE",
+   "color": "Bright Blue",
+   "qty": 57,
+   "element": "4206482"
+  },
+  {
+   "part": "6558",
+   "name": "CONNECTOR PEG W. FRICTION 3M",
+   "color": "Bright Blue",
+   "qty": 33,
+   "element": "4514553"
+  },
+  {
+   "part": "85545",
+   "name": "V-BELT Ø26, BLUE",
+   "color": "Bright Blue",
+   "qty": 2,
+   "element": "4544147"
+  },
+  {
+   "part": "85544",
+   "name": "V-BELT Ø 24, RED",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "4544143"
+  },
+  {
+   "part": "32062",
+   "name": "2M CROSS AXLE W. GROOVE",
+   "color": "Bright Red",
+   "qty": 22,
+   "element": "4142865"
+  },
+  {
+   "part": "32523",
+   "name": "TECHNIC 3M BEAM",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "4153718"
+  },
+  {
+   "part": "6539",
+   "name": "DRIVING RING",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "4278957"
+  },
+  {
+   "part": "59443",
+   "name": "CROSS AXLE, EXTENSION, 2M",
+   "color": "Bright Red",
+   "qty": 4,
+   "element": "4513174"
+  },
+  {
+   "part": "14149",
+   "name": "RUBBER ATTACHMENT FOR TRACK ELEMENT",
+   "color": "Bright Red",
+   "qty": 28,
+   "element": "6036424"
+  },
+  {
+   "part": "42137",
+   "name": "TECHNIC ANG. BEAM 4X2 90 DEG",
+   "color": "Bright Red",
+   "qty": 4,
+   "element": "6271827"
+  },
+  {
+   "part": "48267",
+   "name": "BION. EYE",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "6285599"
+  },
+  {
+   "part": "51149",
+   "name": "TECHNIC CHANGE-OVER CATCH",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "6313493"
+  },
+  {
+   "part": "43499",
+   "name": "RIGHT PANEL 2X5 (N0 21)",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "6340601"
+  },
+  {
+   "part": "43500",
+   "name": "LEFT PANEL 2X5 (NR 22)",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "6343986"
+  },
+  {
+   "part": "85546",
+   "name": "V-BELT Ø33, YELLOW",
+   "color": "Bright Yellow",
+   "qty": 2,
+   "element": "4544151"
+  },
+  {
+   "part": "42136",
+   "name": "1/2 BUSH",
+   "color": "Bright Yellow",
+   "qty": 16,
+   "element": "6271167"
+  },
+  {
+   "part": "49155",
+   "name": "3 BRANCH CROSSHOLE W. HOLE",
+   "color": "Dark Brown",
+   "qty": 5,
+   "element": "6273219"
+  },
+  {
+   "part": "6553",
+   "name": "CATCH",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4210665"
+  },
+  {
+   "part": "6575",
+   "name": "COMB WHEEL",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4210759"
+  },
+  {
+   "part": "6542",
+   "name": "GEAR WHEEL Z16-Ø4.9",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4237267"
+  },
+  {
+   "part": "55013",
+   "name": "CROSS AXLE 8M WITH END STOP",
+   "color": "Dark Stone Grey",
+   "qty": 6,
+   "element": "4499858"
+  },
+  {
+   "part": "59426",
+   "name": "CROSS AXLE 5,5 WITH STOP 1M.",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "4508553"
+  },
+  {
+   "part": "62821",
+   "name": "DIFFERENTIALE 3M Z 28",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4525184"
+  },
+  {
+   "part": "92906",
+   "name": "CARDAN CUP WITH CROSS AXLE 2M",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4610374"
+  },
+  {
+   "part": "92909",
+   "name": "3 SNAP GEARBLOK",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4610378"
+  },
+  {
+   "part": "32005",
+   "name": "TRACK ROD 6M,",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4629920"
+  },
+  {
+   "part": "10197",
+   "name": "BEAM 1M W. 2 CROSS AXLES 90°",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6005331"
+  },
+  {
+   "part": "10928",
+   "name": "GEAR WHEEL T=8, M=1",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6012451"
+  },
+  {
+   "part": "87083",
+   "name": "CROSS AXLE 4M WITH END STOP",
+   "color": "Dark Stone Grey",
+   "qty": 8,
+   "element": "6083620"
+  },
+  {
+   "part": "24505",
+   "name": "GEAR WHEEL Z24",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "6133119"
+  },
+  {
+   "part": "42796",
+   "name": "CROSS BLOCK 3M",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "6273715"
+  },
+  {
+   "part": "65453",
+   "name": "POWER JOINT",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6296844"
+  },
+  {
+   "part": "56145",
+   "name": "RIM WIDE W.CROSS 30/20",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4297210"
+  },
+  {
+   "part": "55982",
+   "name": "RIM WIDE 18X14 W. CROSS Ø4.8",
+   "color": "Medium Stone Grey",
+   "qty": 5,
+   "element": "4490127"
+  },
+  {
+   "part": "13971",
+   "name": "RIM NARROW Ø18x7 W HOLE Ø4.8",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6044729"
+  },
+  {
+   "part": "2736",
+   "name": "BALL W. CROSS AXLE",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211375"
+  },
+  {
+   "part": "32073",
+   "name": "CROSS AXLE 5M",
+   "color": "Medium Stone Grey",
+   "qty": 8,
+   "element": "4211639"
+  },
+  {
+   "part": "32316",
+   "name": "TECHNIC 5M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 5,
+   "element": "4211651"
+  },
+  {
+   "part": "32523",
+   "name": "TECHNIC 3M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 10,
+   "element": "4211655"
+  },
+  {
+   "part": "32526",
+   "name": "TECHNIC ANG. BEAM 3X5 90 DEG.",
+   "color": "Medium Stone Grey",
+   "qty": 6,
+   "element": "4211713"
+  },
+  {
+   "part": "32557",
+   "name": "TECHNIC CROSSBLOCK 2X3",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4211714"
+  },
+  {
+   "part": "42610",
+   "name": "HUB Ø11,2 X 7,84",
+   "color": "Medium Stone Grey",
+   "qty": 7,
+   "element": "4211758"
+  },
+  {
+   "part": "44294",
+   "name": "CROSS AXLE 7M",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211805"
+  },
+  {
+   "part": "4519",
+   "name": "CROSS AXLE 3M",
+   "color": "Medium Stone Grey",
+   "qty": 12,
+   "element": "4211815"
+  },
+  {
+   "part": "43857",
+   "name": "TECHNIC 2M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4211862"
+  },
+  {
+   "part": "55615",
+   "name": "Angular beam 90degr. w.4 snaps",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4296059"
+  },
+  {
+   "part": "32524",
+   "name": "TECHNIC 7M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 16,
+   "element": "4495930"
+  },
+  {
+   "part": "60485",
+   "name": "CROSS AXLE 9M",
+   "color": "Medium Stone Grey",
+   "qty": 5,
+   "element": "4535768"
+  },
+  {
+   "part": "64179",
+   "name": "BEAM FRAME 5X7 Ø 4.85",
+   "color": "Medium Stone Grey",
+   "qty": 9,
+   "element": "4539880"
+  },
+  {
+   "part": "64178",
+   "name": "BEAM H. FRAME 5X11 Ø4.85",
+   "color": "Medium Stone Grey",
+   "qty": 6,
+   "element": "4540797"
+  },
+  {
+   "part": "87407",
+   "name": "CONE WHEEL Z20 Ø4.85",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4558690"
+  },
+  {
+   "part": "64290",
+   "name": "TECHNIC 11M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 6,
+   "element": "4611705"
+  },
+  {
+   "part": "64289",
+   "name": "TECHNIC 9M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 7,
+   "element": "6102449"
+  },
+  {
+   "part": "29219",
+   "name": "TUBE, W/ DOUBLE 4.85 HOLE",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6173127"
+  },
+  {
+   "part": "32905",
+   "name": "WORM GEAR, 2 MODULE, FOR GEAR WHEEL",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6185471"
+  },
+  {
+   "part": "34432",
+   "name": "GEAR WHEEL 40T",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6195314"
+  },
+  {
+   "part": "40146",
+   "name": "CROSS BLOCK 90°",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "6261375"
+  },
+  {
+   "part": "53673",
+   "name": "LT CARDAN BALL",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6265690"
+  },
+  {
+   "part": "41486",
+   "name": "DOUBLE ANGULAR BEAM 3X7 45°",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "6271156"
+  },
+  {
+   "part": "42137",
+   "name": "TECHNIC ANG. BEAM 4X2 90 DEG",
+   "color": "Medium Stone Grey",
+   "qty": 8,
+   "element": "6271831"
+  },
+  {
+   "part": "42798",
+   "name": "BUSH FOR CROSS AXLE",
+   "color": "Medium Stone Grey",
+   "qty": 45,
+   "element": "6275844"
+  },
+  {
+   "part": "51150",
+   "name": "RIM Ø 56 X 34",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "6276851"
+  },
+  {
+   "part": "51488",
+   "name": "RIM WIDE 43,2X26 W 6 HOL.Ø 4.8",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6276854"
+  },
+  {
+   "part": "65489",
+   "name": "BEAM 3 MODULE W/ 4 SNAP",
+   "color": "Medium Stone Grey",
+   "qty": 10,
+   "element": "6282158"
+  },
+  {
+   "part": "65452",
+   "name": "POWER JOINT BALLPART",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6296843"
+  },
+  {
+   "part": "49491",
+   "name": "CROSS BLOCK 2X4",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "6308440"
+  },
+  {
+   "part": "44874",
+   "name": "DOUBLE BUSH 3M Ø4.9",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6321303"
+  },
+  {
+   "part": "65193",
+   "name": "TRIANGEL",
+   "color": "Medium Stone Grey",
+   "qty": 5,
+   "element": "6331428"
+  },
+  {
+   "part": "42191",
+   "name": "CROSS BLOCK 3X2",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6331441"
+  },
+  {
+   "part": "61903",
+   "name": "UNIVERSAL JOINT",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6335279"
+  },
+  {
+   "part": "65124",
+   "name": "GEAR BLOCK 3½ 6½X3",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6342037"
+  },
+  {
+   "part": "44862",
+   "name": "TECHNIC LEVER 2M",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6348143"
+  },
+  {
+   "part": "65123",
+   "name": "TECHNIC LEVER 3M",
+   "color": "Medium Stone Grey",
+   "qty": 10,
+   "element": "6360043"
+  },
+  {
+   "part": "13670",
+   "name": "CROSSAXLE 3M WITH KNOB",
+   "color": "Sand Yellow",
+   "qty": 16,
+   "element": "6031821"
+  },
+  {
+   "part": "14925",
+   "name": "FLEX HOSE 19M W/3. 18 STICK",
+   "color": "Silver Metallic",
+   "qty": 2,
+   "element": "6044636"
+  },
+  {
+   "part": "98578",
+   "name": "HALF SPIKE BALL",
+   "color": "Transparent Blue",
+   "qty": 2,
+   "element": "6027626"
+  },
+  {
+   "part": "39223",
+   "name": "BRICK 2X2 CIRCLE W/ CROSS",
+   "color": "Transparent Fluorescent Green",
+   "qty": 2,
+   "element": "6273157"
+  },
+  {
+   "part": "39223",
+   "name": "BRICK Ø16 W. CROSS",
+   "color": "Transparent Light Blue",
+   "qty": 2,
+   "element": "6273153"
+  },
+  {
+   "part": "43675",
+   "name": "CORRUGATED PIPE 152MM",
+   "color": "Transparent Light Blue",
+   "qty": 4,
+   "element": "4631648"
+  },
+  {
+   "part": "31520",
+   "name": "WEAPON BARREL",
+   "color": "Transparent Light Blue",
+   "qty": 2,
+   "element": "6248915"
+  },
+  {
+   "part": "35380",
+   "name": "FLAT TILE 1X1, ROUND",
+   "color": "Transparent Red",
+   "qty": 6,
+   "element": "6258607"
+  },
+  {
+   "part": "28701",
+   "name": "NOSE CONE SMALL 1X1",
+   "color": "Transparent Red",
+   "qty": 4,
+   "element": "6337596"
+  },
+  {
+   "part": "85543",
+   "name": "V-BELT Ø15, WHITE",
+   "color": "White",
+   "qty": 2,
+   "element": "4544140"
+  },
+  {
+   "part": "32523",
+   "name": "TECHNIC 3M BEAM",
+   "color": "White",
+   "qty": 1,
+   "element": "4208160"
+  },
+  {
+   "part": "64871",
+   "name": "TECHNIC 15M BEAM",
+   "color": "White",
+   "qty": 13,
+   "element": "4542578"
+  },
+  {
+   "part": "41486",
+   "name": "DOUBLE ANGULAR BEAM 3X7 45°",
+   "color": "White",
+   "qty": 2,
+   "element": "6271161"
+  },
+  {
+   "part": "48267",
+   "name": "BION. EYE",
+   "color": "White",
+   "qty": 1,
+   "element": "6288218"
+  }
+ ]
+}

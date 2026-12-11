@@ -1,0 +1,3397 @@
+{
+ "set": "45829-1",
+ "name": "UNEARTHED Challenge Set (FIRST LEGO League Challenge 2025 - Unearthed)",
+ "season": "2025-26",
+ "year": 2025,
+ "source": "https://brickset.com/inventories/45829-1",
+ "parts": [
+  {
+   "part": "2730",
+   "name": "TECHNIC BRICK 1X10 Ø4.9",
+   "color": "Black",
+   "qty": 2,
+   "element": "273026"
+  },
+  {
+   "part": "3005",
+   "name": "BRICK 1X1",
+   "color": "Black",
+   "qty": 1,
+   "element": "300526"
+  },
+  {
+   "part": "3069",
+   "name": "FLAT TILE 1X2",
+   "color": "Black",
+   "qty": 3,
+   "element": "306926"
+  },
+  {
+   "part": "3040",
+   "name": "ROOF TILE 1X2/45°",
+   "color": "Black",
+   "qty": 2,
+   "element": "4121966"
+  },
+  {
+   "part": "61485",
+   "name": "BOTTOM W. TURNTABLE 4X4",
+   "color": "Black",
+   "qty": 1,
+   "element": "4517986"
+  },
+  {
+   "part": "64644",
+   "name": "STICK Ø3.2 2MM W/ KNOB AND TUBE",
+   "color": "Black",
+   "qty": 1,
+   "element": "4538456"
+  },
+  {
+   "part": "58090",
+   "name": "Tyre Street Ø30.4 x 14",
+   "color": "Black",
+   "qty": 2,
+   "element": "4550937"
+  },
+  {
+   "part": "30162",
+   "name": "PRISMATIC BINOCULARS",
+   "color": "Black",
+   "qty": 1,
+   "element": "6003301"
+  },
+  {
+   "part": "74698",
+   "name": "ROUND PLATE 2X2 W/EYE",
+   "color": "Black",
+   "qty": 1,
+   "element": "6010831"
+  },
+  {
+   "part": "17715",
+   "name": "SHAFT 3M Ø3.2",
+   "color": "Black",
+   "qty": 2,
+   "element": "6093525"
+  },
+  {
+   "part": "28620",
+   "name": "Plate Round 4X4 with Ø16mm hole",
+   "color": "Black",
+   "qty": 1,
+   "element": "6167800"
+  },
+  {
+   "part": "49307",
+   "name": "PLATE 1X1X2/3, OUTSIDE BOW",
+   "color": "Black",
+   "qty": 1,
+   "element": "6273589"
+  },
+  {
+   "part": "49153",
+   "name": "PLATE 2X2 W. VERTICAL SNAP",
+   "color": "Black",
+   "qty": 1,
+   "element": "6313191"
+  },
+  {
+   "part": "86996",
+   "name": "PLATE 1X1X2/3",
+   "color": "Black",
+   "qty": 1,
+   "element": "6388352"
+  },
+  {
+   "part": "110024",
+   "name": "STRING 30M W/ 2 KNOBS",
+   "color": "Black",
+   "qty": 1,
+   "element": "6510782"
+  },
+  {
+   "part": "79566",
+   "name": "BRICK 2X2 ROUND W/ HOLE Ø4,85",
+   "color": "Black",
+   "qty": 1,
+   "element": "6536593"
+  },
+  {
+   "part": "5886",
+   "name": "Tyre Street Ø30.4 x 14",
+   "color": "Black",
+   "qty": 2,
+   "element": "6601610"
+  },
+  {
+   "part": "3706",
+   "name": "CROSS AXLE 6M",
+   "color": "Black",
+   "qty": 4,
+   "element": "370626"
+  },
+  {
+   "part": "3707",
+   "name": "CROSS AXLE 8M",
+   "color": "Black",
+   "qty": 1,
+   "element": "370726"
+  },
+  {
+   "part": "3737",
+   "name": "CROSS AXLE 10M",
+   "color": "Black",
+   "qty": 1,
+   "element": "373726"
+  },
+  {
+   "part": "32062",
+   "name": "2M CROSS AXLE W. GROOVE",
+   "color": "Black",
+   "qty": 8,
+   "element": "4109810"
+  },
+  {
+   "part": "32524",
+   "name": "TECHNIC 7M BEAM",
+   "color": "Black",
+   "qty": 1,
+   "element": "4495935"
+  },
+  {
+   "part": "59443",
+   "name": "CROSS AXLE, EXTENSION, 2M",
+   "color": "Black",
+   "qty": 4,
+   "element": "4512363"
+  },
+  {
+   "part": "18651",
+   "name": "Cross axle 2m w. snap w. fric.",
+   "color": "Black",
+   "qty": 1,
+   "element": "6089119"
+  },
+  {
+   "part": "29162",
+   "name": "BEAM 4X2 W. 90 HOLE Ø 4.8",
+   "color": "Black",
+   "qty": 2,
+   "element": "6172966"
+  },
+  {
+   "part": "42156",
+   "name": "ANGLE ELEMENT 135 DEG. [4]",
+   "color": "Black",
+   "qty": 1,
+   "element": "6262897"
+  },
+  {
+   "part": "39794",
+   "name": "FRAME 7X11",
+   "color": "Black",
+   "qty": 4,
+   "element": "6265643"
+  },
+  {
+   "part": "61332",
+   "name": "CONNECTOR PEG W. FRICTION",
+   "color": "Black",
+   "qty": 170,
+   "element": "6279875"
+  },
+  {
+   "part": "49133",
+   "name": "CROSS HOLES W/ DOUBLE, DIA. 3.2 SHAFT",
+   "color": "Black",
+   "qty": 1,
+   "element": "6280097"
+  },
+  {
+   "part": "49135",
+   "name": "TECHNIC ANGULAR WHEEL",
+   "color": "Black",
+   "qty": 1,
+   "element": "6284188"
+  },
+  {
+   "part": "42195",
+   "name": "CROSS AXLE, EXTENSION, 3M",
+   "color": "Black",
+   "qty": 1,
+   "element": "6286381"
+  },
+  {
+   "part": "67139",
+   "name": "PANEL 3X5, W/ 4.85 HOLE",
+   "color": "Black",
+   "qty": 2,
+   "element": "6302094"
+  },
+  {
+   "part": "42135",
+   "name": "CATCH W. CROSS HOLE",
+   "color": "Black",
+   "qty": 5,
+   "element": "6331716"
+  },
+  {
+   "part": "42798",
+   "name": "BUSH FOR CROSS AXLE",
+   "color": "Black",
+   "qty": 5,
+   "element": "6332148"
+  },
+  {
+   "part": "66906",
+   "name": "BALL WITH FRICTION SNAP",
+   "color": "Black",
+   "qty": 5,
+   "element": "6344752"
+  },
+  {
+   "part": "79851",
+   "name": "3.2 SHAFT, DIA. 7M W/ CROSS HOLE",
+   "color": "Black",
+   "qty": 3,
+   "element": "6360034"
+  },
+  {
+   "part": "79768",
+   "name": "FRAME 7X16 W/ 3.2 SHAFT, NO. 1",
+   "color": "Black",
+   "qty": 2,
+   "element": "6439563"
+  },
+  {
+   "part": "4526",
+   "name": "FRAME 3X13",
+   "color": "Black",
+   "qty": 3,
+   "element": "6452876"
+  },
+  {
+   "part": "3004",
+   "name": "BRICK 1X2",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "4109995"
+  },
+  {
+   "part": "3710",
+   "name": "PLATE 1X4",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "4113233"
+  },
+  {
+   "part": "3010",
+   "name": "BRICK 1X4",
+   "color": "Brick Yellow",
+   "qty": 4,
+   "element": "4113916"
+  },
+  {
+   "part": "3023",
+   "name": "PLATE 1X2",
+   "color": "Brick Yellow",
+   "qty": 7,
+   "element": "4113917"
+  },
+  {
+   "part": "3034",
+   "name": "PLATE 2X8",
+   "color": "Brick Yellow",
+   "qty": 3,
+   "element": "4113988"
+  },
+  {
+   "part": "3795",
+   "name": "PLATE 2X6",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "4113993"
+  },
+  {
+   "part": "3032",
+   "name": "PLATE 4X6",
+   "color": "Brick Yellow",
+   "qty": 3,
+   "element": "4114001"
+  },
+  {
+   "part": "3069",
+   "name": "FLAT TILE 1X2",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "4114026"
+  },
+  {
+   "part": "3003",
+   "name": "BRICK 2X2",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "4114306"
+  },
+  {
+   "part": "3020",
+   "name": "PLATE 2X4",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "4114309"
+  },
+  {
+   "part": "3039",
+   "name": "ROOF TILE 2X2/45°",
+   "color": "Brick Yellow",
+   "qty": 6,
+   "element": "4114322"
+  },
+  {
+   "part": "3021",
+   "name": "PLATE 2X3",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "4118790"
+  },
+  {
+   "part": "3623",
+   "name": "PLATE 1X3",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "4121921"
+  },
+  {
+   "part": "3040",
+   "name": "ROOF TILE 1X2/45°",
+   "color": "Brick Yellow",
+   "qty": 8,
+   "element": "4121972"
+  },
+  {
+   "part": "3666",
+   "name": "PLATE 1X6",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "4124067"
+  },
+  {
+   "part": "3002",
+   "name": "BRICK 2X3",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "4159739"
+  },
+  {
+   "part": "6141",
+   "name": "ROUND PLATE 1X1",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "4161734"
+  },
+  {
+   "part": "3700",
+   "name": "TECHNIC BRICK 1X2, Ø4.9",
+   "color": "Brick Yellow",
+   "qty": 4,
+   "element": "4205107"
+  },
+  {
+   "part": "2654",
+   "name": "SLIDE SHOE ROUND 2X2",
+   "color": "Brick Yellow",
+   "qty": 3,
+   "element": "4278422"
+  },
+  {
+   "part": "54200",
+   "name": "ROOF TILE 1X1X2/3, ABS",
+   "color": "Brick Yellow",
+   "qty": 10,
+   "element": "4516055"
+  },
+  {
+   "part": "2431",
+   "name": "FLAT TILE 1X4",
+   "color": "Brick Yellow",
+   "qty": 4,
+   "element": "4550324"
+  },
+  {
+   "part": "85984",
+   "name": "ROOF TILE 1 X 2 X 2/3, ABS",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "4624086"
+  },
+  {
+   "part": "3033",
+   "name": "PLATE 6X10",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "4624185"
+  },
+  {
+   "part": "60481",
+   "name": "ROOF TILE 2X1X2",
+   "color": "Brick Yellow",
+   "qty": 3,
+   "element": "4626200"
+  },
+  {
+   "part": "11211",
+   "name": "BRICK 1X2 W. 2 KNOBS",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "6024495"
+  },
+  {
+   "part": "4282",
+   "name": "PLATE 2X16",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "6030980"
+  },
+  {
+   "part": "60477",
+   "name": "ROOF TILE 1X4X1",
+   "color": "Brick Yellow",
+   "qty": 4,
+   "element": "6058091"
+  },
+  {
+   "part": "3036",
+   "name": "PLATE 6X8",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "6070501"
+  },
+  {
+   "part": "2445",
+   "name": "PLATE 2X12",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "6093864"
+  },
+  {
+   "part": "11212",
+   "name": "PLATE 3X3",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "6115031"
+  },
+  {
+   "part": "60479",
+   "name": "PLATE 1X12",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "6156462"
+  },
+  {
+   "part": "3456",
+   "name": "PLATE 6X14",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "6172372"
+  },
+  {
+   "part": "98560",
+   "name": "ROOF TILE 2X2X3/ 73 GR.",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "6173638"
+  },
+  {
+   "part": "41948",
+   "name": "PLATE 8X8, 1/2 CIRCLE",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "6249092"
+  },
+  {
+   "part": "35381",
+   "name": "FLAT TILE 1X1, ROUND",
+   "color": "Brick Yellow",
+   "qty": 5,
+   "element": "6284573"
+  },
+  {
+   "part": "87081",
+   "name": "BRICK 4X4 ROUND W. Ø4.9 W. CLICK",
+   "color": "Brick Yellow",
+   "qty": 3,
+   "element": "6294592"
+  },
+  {
+   "part": "70681",
+   "name": "BRICK 1X3,OUTSIDE HALF ARCH,W/ CUTOUT",
+   "color": "Brick Yellow",
+   "qty": 3,
+   "element": "6328182"
+  },
+  {
+   "part": "44842",
+   "name": "PLATE 1X1 W. UP RIGHT HOLDER",
+   "color": "Brick Yellow",
+   "qty": 6,
+   "element": "6360078"
+  },
+  {
+   "part": "54383",
+   "name": "RIGHT PLATE 3X6 W. ANGLE",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "6469247"
+  },
+  {
+   "part": "1126",
+   "name": "TILE 1X2, 1/2 CIRCLE",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "6507789"
+  },
+  {
+   "part": "6562",
+   "name": "CONNECTOR PEG/CROSS AXLE",
+   "color": "Brick Yellow",
+   "qty": 13,
+   "element": "4666579"
+  },
+  {
+   "part": "99008",
+   "name": "KRYDSAKSEL M/STOP 4M",
+   "color": "Brick Yellow",
+   "qty": 1,
+   "element": "4666999"
+  },
+  {
+   "part": "39888",
+   "name": "3M CONNECTOR PEG",
+   "color": "Brick Yellow",
+   "qty": 15,
+   "element": "6321305"
+  },
+  {
+   "part": "18575",
+   "name": "DOUBLE CONICAL WHEEL Z20 1M",
+   "color": "Brick Yellow",
+   "qty": 2,
+   "element": "6346517"
+  },
+  {
+   "part": "3894",
+   "name": "BRICK 1X6, Ø4,9",
+   "color": "Bright Blue",
+   "qty": 1,
+   "element": "389423"
+  },
+  {
+   "part": "6141",
+   "name": "ROUND PLATE 1X1",
+   "color": "Bright Blue",
+   "qty": 1,
+   "element": "614123"
+  },
+  {
+   "part": "35480",
+   "name": "PLATE 1X2, ROUNDED, NO. 1",
+   "color": "Bright Blue",
+   "qty": 2,
+   "element": "6315482"
+  },
+  {
+   "part": "43093",
+   "name": "CONN.BUSH W.FRIC./CROSSALE",
+   "color": "Bright Blue",
+   "qty": 27,
+   "element": "4206482"
+  },
+  {
+   "part": "64871",
+   "name": "TECHNIC 15M BEAM",
+   "color": "Bright Blue",
+   "qty": 3,
+   "element": "6057799"
+  },
+  {
+   "part": "35185",
+   "name": "ANGLED GEAR WHEEL Z20, W/ 4.85 HOLE",
+   "color": "Bright Blue",
+   "qty": 1,
+   "element": "6224999"
+  },
+  {
+   "part": "42924",
+   "name": "CONNECTOR PEG W. FRICTION 3M",
+   "color": "Bright Blue",
+   "qty": 53,
+   "element": "6299413"
+  },
+  {
+   "part": "18654",
+   "name": "BEAM 1X1",
+   "color": "Bright Blue",
+   "qty": 1,
+   "element": "6392879"
+  },
+  {
+   "part": "32607",
+   "name": "PLANT, W/ PLATE 1X1, NO. 1",
+   "color": "Bright Green",
+   "qty": 5,
+   "element": "6182261"
+  },
+  {
+   "part": "65826",
+   "name": "4.85 BUSH,W/ SINGLE TUBE",
+   "color": "Bright Green",
+   "qty": 1,
+   "element": "6301284"
+  },
+  {
+   "part": "27925",
+   "name": "TILE 2X2, W/ BOW",
+   "color": "Bright Orange",
+   "qty": 4,
+   "element": "6438904"
+  },
+  {
+   "part": "24866",
+   "name": "FLOWER 1X1",
+   "color": "Bright Purple",
+   "qty": 4,
+   "element": "6209679"
+  },
+  {
+   "part": "3039",
+   "name": "ROOF TILE 2X2/45°",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "303921"
+  },
+  {
+   "part": "4032",
+   "name": "PLATE 2X2 ROUND",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "403221"
+  },
+  {
+   "part": "6143",
+   "name": "BRICK Ø16 W. CROSS",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "614321"
+  },
+  {
+   "part": "87081",
+   "name": "BRICK 4X4 ROUND W. Ø4.9 W/ CLICK",
+   "color": "Bright Red",
+   "qty": 6,
+   "element": "4610843"
+  },
+  {
+   "part": "18674",
+   "name": "PLATE ROUND W. 1 KNOB",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "6132541"
+  },
+  {
+   "part": "80326",
+   "name": "FLAG W/ 2 HOLDERS",
+   "color": "Bright Red",
+   "qty": 3,
+   "element": "6365459"
+  },
+  {
+   "part": "32316",
+   "name": "TECHNIC 5M BEAM",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "4142132"
+  },
+  {
+   "part": "32062",
+   "name": "2M CROSS AXLE W. GROOVE",
+   "color": "Bright Red",
+   "qty": 25,
+   "element": "4142865"
+  },
+  {
+   "part": "32526",
+   "name": "TECHNIC ANG. BEAM 3X5 90 DEG.",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "4143154"
+  },
+  {
+   "part": "32523",
+   "name": "TECHNIC 3M BEAM",
+   "color": "Bright Red",
+   "qty": 3,
+   "element": "4153718"
+  },
+  {
+   "part": "32474",
+   "name": "BALL 10.2, W/ CROSS HOLE",
+   "color": "Bright Red",
+   "qty": 6,
+   "element": "4290714"
+  },
+  {
+   "part": "64871",
+   "name": "TECHNIC 15M BEAM",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "4542575"
+  },
+  {
+   "part": "64290",
+   "name": "TECHNIC 11M BEAM",
+   "color": "Bright Red",
+   "qty": 3,
+   "element": "4562805"
+  },
+  {
+   "part": "64289",
+   "name": "TECHNIC 9M BEAM",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "4645733"
+  },
+  {
+   "part": "18654",
+   "name": "BEAM 1X1",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "6093950"
+  },
+  {
+   "part": "3706",
+   "name": "CROSS AXLE 6M",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "6130002"
+  },
+  {
+   "part": "3707",
+   "name": "CROSS AXLE 8M",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "6130004"
+  },
+  {
+   "part": "29219",
+   "name": "TUBE, W/ DOUBLE 4.85 HOLE",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "6173126"
+  },
+  {
+   "part": "15458",
+   "name": "FLAT PANEL 3X11M",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "6224922"
+  },
+  {
+   "part": "42798",
+   "name": "BUSH FOR CROSS AXLE",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "6271820"
+  },
+  {
+   "part": "42137",
+   "name": "TECHNIC ANG. BEAM 4X2 90 DEG",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "6271827"
+  },
+  {
+   "part": "42195",
+   "name": "CROSS AXLE, EXTENSION, 3M",
+   "color": "Bright Red",
+   "qty": 3,
+   "element": "6273211"
+  },
+  {
+   "part": "42165",
+   "name": "TECHNIC ANGULAR BEAM 4X4",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "6278130"
+  },
+  {
+   "part": "42127",
+   "name": "ANGLE ELEMENT, 0 DEGREES [1]",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "6332580"
+  },
+  {
+   "part": "65304",
+   "name": "2M FRIC. SNAP W/CROSS HOLE",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "6347789"
+  },
+  {
+   "part": "66906",
+   "name": "BALL WITH FRICTION SNAP",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "6360104"
+  },
+  {
+   "part": "89678",
+   "name": "4.85 BUSH FRICTION W/ KNOB",
+   "color": "Bright Red",
+   "qty": 94,
+   "element": "6378120"
+  },
+  {
+   "part": "71709",
+   "name": "FLAT PANEL 3X7, NO. 1",
+   "color": "Bright Red",
+   "qty": 2,
+   "element": "6379345"
+  },
+  {
+   "part": "40147",
+   "name": "BEAM 1X2 W/CROSS AND HOLE",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "6390264"
+  },
+  {
+   "part": "39793",
+   "name": "FRAME 3X3",
+   "color": "Bright Red",
+   "qty": 1,
+   "element": "6471288"
+  },
+  {
+   "part": "41770",
+   "name": "LEFT PLATE 2X4 W/ANGLE",
+   "color": "Bright Reddish Violet",
+   "qty": 1,
+   "element": "6536751"
+  },
+  {
+   "part": "20896",
+   "name": "RIM WIDE 18x14 W. HOLE Ø4.8",
+   "color": "Bright Yellow",
+   "qty": 1,
+   "element": "6109681"
+  },
+  {
+   "part": "56663",
+   "name": "MINI HEAD, NO. 2948",
+   "color": "Bright Yellow",
+   "qty": 1,
+   "element": "6270320"
+  },
+  {
+   "part": "35381",
+   "name": "FLAT TILE 1X1, ROUND",
+   "color": "Bright Yellow",
+   "qty": 4,
+   "element": "6284577"
+  },
+  {
+   "part": "73823",
+   "name": "FLAT TILE 1X4, NO. 158",
+   "color": "Bright Yellow",
+   "qty": 2,
+   "element": "6329661"
+  },
+  {
+   "part": "56663",
+   "name": "MINI HEAD, NO. 2948",
+   "color": "Bright Yellow",
+   "qty": 1,
+   "element": "6642300"
+  },
+  {
+   "part": "32316",
+   "name": "TECHNIC 5M BEAM",
+   "color": "Bright Yellow",
+   "qty": 2,
+   "element": "4142133"
+  },
+  {
+   "part": "64871",
+   "name": "TECHNIC 15M BEAM",
+   "color": "Bright Yellow",
+   "qty": 2,
+   "element": "4542579"
+  },
+  {
+   "part": "64290",
+   "name": "TECHNIC 11M BEAM",
+   "color": "Bright Yellow",
+   "qty": 2,
+   "element": "6028107"
+  },
+  {
+   "part": "4519",
+   "name": "CROSS AXLE 3M",
+   "color": "Bright Yellow",
+   "qty": 6,
+   "element": "6130007"
+  },
+  {
+   "part": "42155",
+   "name": "ANGLE ELEMENT, 90 DEGREES [6]",
+   "color": "Bright Yellow",
+   "qty": 1,
+   "element": "6268925"
+  },
+  {
+   "part": "3673",
+   "name": "CONNECTOR PEG",
+   "color": "Bright Yellow",
+   "qty": 2,
+   "element": "6331822"
+  },
+  {
+   "part": "42135",
+   "name": "CATCH W. CROSS HOLE",
+   "color": "Bright Yellow",
+   "qty": 1,
+   "element": "6375678"
+  },
+  {
+   "part": "42128",
+   "name": "ANGLE ELEMENT, 157,5 DEGR. [3]",
+   "color": "Bright Yellow",
+   "qty": 2,
+   "element": "6430834"
+  },
+  {
+   "part": "3069",
+   "name": "FLAT TILE 1X2",
+   "color": "Bright Yellowish Green",
+   "qty": 2,
+   "element": "4500125"
+  },
+  {
+   "part": "3070",
+   "name": "FLAT TILE 1X1",
+   "color": "Bright Yellowish Green",
+   "qty": 10,
+   "element": "4537251"
+  },
+  {
+   "part": "3024",
+   "name": "PLATE 1X1",
+   "color": "Bright Yellowish Green",
+   "qty": 9,
+   "element": "4621557"
+  },
+  {
+   "part": "63864",
+   "name": "FLAT TILE 1X3",
+   "color": "Bright Yellowish Green",
+   "qty": 2,
+   "element": "6185307"
+  },
+  {
+   "part": "35381",
+   "name": "FLAT TILE 1X1, ROUND",
+   "color": "Bright Yellowish Green",
+   "qty": 3,
+   "element": "6284583"
+  },
+  {
+   "part": "39794",
+   "name": "FRAME 7X11",
+   "color": "Bright Yellowish Green",
+   "qty": 3,
+   "element": "6247432"
+  },
+  {
+   "part": "35396",
+   "name": "ANGULAR PANEL 3X5X3 W/ 4.85 HOLE",
+   "color": "Bright Yellowish Green",
+   "qty": 4,
+   "element": "6302730"
+  },
+  {
+   "part": "32524",
+   "name": "TECHNIC 7M BEAM",
+   "color": "Bright Yellowish Green",
+   "qty": 2,
+   "element": "6308236"
+  },
+  {
+   "part": "61506",
+   "name": "FEDORA HAT",
+   "color": "Dark Brown",
+   "qty": 1,
+   "element": "6396165"
+  },
+  {
+   "part": "53895",
+   "name": "BUSH W/CONNECTING PIECE",
+   "color": "Dark Brown",
+   "qty": 2,
+   "element": "6265670"
+  },
+  {
+   "part": "3022",
+   "name": "PLATE 2X2",
+   "color": "Dark Green",
+   "qty": 1,
+   "element": "302228"
+  },
+  {
+   "part": "3023",
+   "name": "PLATE 1X2",
+   "color": "Dark Green",
+   "qty": 7,
+   "element": "302328"
+  },
+  {
+   "part": "3024",
+   "name": "PLATE 1X1",
+   "color": "Dark Green",
+   "qty": 8,
+   "element": "302428"
+  },
+  {
+   "part": "3069",
+   "name": "FLAT TILE 1X2",
+   "color": "Dark Green",
+   "qty": 16,
+   "element": "306928"
+  },
+  {
+   "part": "3460",
+   "name": "PLATE 1X8",
+   "color": "Dark Green",
+   "qty": 2,
+   "element": "346028"
+  },
+  {
+   "part": "3666",
+   "name": "PLATE 1X6",
+   "color": "Dark Green",
+   "qty": 1,
+   "element": "366628"
+  },
+  {
+   "part": "3710",
+   "name": "PLATE 1X4",
+   "color": "Dark Green",
+   "qty": 3,
+   "element": "371028"
+  },
+  {
+   "part": "3036",
+   "name": "PLATE 6X8",
+   "color": "Dark Green",
+   "qty": 1,
+   "element": "4507311"
+  },
+  {
+   "part": "41770",
+   "name": "LEFT PLATE 2X4 W/ANGLE",
+   "color": "Dark Green",
+   "qty": 1,
+   "element": "4543262"
+  },
+  {
+   "part": "3070",
+   "name": "FLAT TILE 1X1",
+   "color": "Dark Green",
+   "qty": 7,
+   "element": "4558593"
+  },
+  {
+   "part": "3958",
+   "name": "PLATE 6X6",
+   "color": "Dark Green",
+   "qty": 1,
+   "element": "6097194"
+  },
+  {
+   "part": "3033",
+   "name": "PLATE 6X10",
+   "color": "Dark Green",
+   "qty": 1,
+   "element": "6290260"
+  },
+  {
+   "part": "78666",
+   "name": "BRICK 1X2, OUTSIDE HALF ARCH, NO. 1",
+   "color": "Dark Green",
+   "qty": 2,
+   "element": "6399788"
+  },
+  {
+   "part": "1927",
+   "name": "HINGE PLATE 1X2, NO. 2",
+   "color": "Dark Green",
+   "qty": 2,
+   "element": "6416506"
+  },
+  {
+   "part": "4477",
+   "name": "PLATE 1X10",
+   "color": "Dark Green",
+   "qty": 2,
+   "element": "6467868"
+  },
+  {
+   "part": "69729",
+   "name": "TILE 2X6",
+   "color": "Dark Green",
+   "qty": 1,
+   "element": "6491971"
+  },
+  {
+   "part": "32524",
+   "name": "TECHNIC 7M BEAM",
+   "color": "Dark Green",
+   "qty": 12,
+   "element": "6215041"
+  },
+  {
+   "part": "59443",
+   "name": "CROSS AXLE, EXTENSION, 2M",
+   "color": "Dark Green",
+   "qty": 6,
+   "element": "6374076"
+  },
+  {
+   "part": "3023",
+   "name": "PLATE 1X2",
+   "color": "Dark Orange",
+   "qty": 3,
+   "element": "4570877"
+  },
+  {
+   "part": "3710",
+   "name": "PLATE 1X4",
+   "color": "Dark Orange",
+   "qty": 1,
+   "element": "6074892"
+  },
+  {
+   "part": "3795",
+   "name": "PLATE 2X6",
+   "color": "Dark Orange",
+   "qty": 1,
+   "element": "6219673"
+  },
+  {
+   "part": "3666",
+   "name": "PLATE 1X6",
+   "color": "Dark Orange",
+   "qty": 1,
+   "element": "6253418"
+  },
+  {
+   "part": "39683",
+   "name": "BRICK 2X2 W/GROOVE A.CR.HOLE",
+   "color": "Dark Orange",
+   "qty": 1,
+   "element": "6315198"
+  },
+  {
+   "part": "64951",
+   "name": "TUB",
+   "color": "Dark Orange",
+   "qty": 2,
+   "element": "6462459"
+  },
+  {
+   "part": "2723",
+   "name": "DISK Ø24",
+   "color": "Dark Orange",
+   "qty": 4,
+   "element": "6404642"
+  },
+  {
+   "part": "6141",
+   "name": "ROUND PLATE 1X1",
+   "color": "Dark Stone Grey",
+   "qty": 10,
+   "element": "4210633"
+  },
+  {
+   "part": "6541",
+   "name": "TECHNIC BRICK 1X1",
+   "color": "Dark Stone Grey",
+   "qty": 8,
+   "element": "4210639"
+  },
+  {
+   "part": "3036",
+   "name": "PLATE 6X8",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4210794"
+  },
+  {
+   "part": "3070",
+   "name": "FLAT TILE 1X1",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4210848"
+  },
+  {
+   "part": "3894",
+   "name": "TECHNIC BRICK 1X6, Ø4,9",
+   "color": "Dark Stone Grey",
+   "qty": 7,
+   "element": "4210917"
+  },
+  {
+   "part": "3034",
+   "name": "PLATE 2X8",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "4210997"
+  },
+  {
+   "part": "3460",
+   "name": "PLATE 1X8",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4210998"
+  },
+  {
+   "part": "3710",
+   "name": "PLATE 1X4",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "4211001"
+  },
+  {
+   "part": "3837",
+   "name": "MINI SHOVEL",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4211006"
+  },
+  {
+   "part": "3841",
+   "name": "MINI PICKAXE",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4211007"
+  },
+  {
+   "part": "4162",
+   "name": "FLAT TILE 1X8",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4211008"
+  },
+  {
+   "part": "4032",
+   "name": "PLATE 2X2 ROUND",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "4211042"
+  },
+  {
+   "part": "3021",
+   "name": "PLATE 2X3",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4211043"
+  },
+  {
+   "part": "3039",
+   "name": "ROOF TILE 2X2/45°",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "4211054"
+  },
+  {
+   "part": "3666",
+   "name": "PLATE 1X6",
+   "color": "Dark Stone Grey",
+   "qty": 7,
+   "element": "4211056"
+  },
+  {
+   "part": "3035",
+   "name": "PLATE 4X8",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4211061"
+  },
+  {
+   "part": "3023",
+   "name": "PLATE 1X2",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4211063"
+  },
+  {
+   "part": "3020",
+   "name": "PLATE 2X4",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "4211065"
+  },
+  {
+   "part": "2445",
+   "name": "PLATE 2X12",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4211067"
+  },
+  {
+   "part": "3001",
+   "name": "BRICK 2X4",
+   "color": "Dark Stone Grey",
+   "qty": 8,
+   "element": "4211085"
+  },
+  {
+   "part": "3022",
+   "name": "PLATE 2X2",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "4211094"
+  },
+  {
+   "part": "3005",
+   "name": "BRICK 1X1",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4211098"
+  },
+  {
+   "part": "3008",
+   "name": "BRICK 1X8",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4211099"
+  },
+  {
+   "part": "3002",
+   "name": "BRICK 2X3",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4211105"
+  },
+  {
+   "part": "3298",
+   "name": "ROOF TILE 2X3/25°",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "4211106"
+  },
+  {
+   "part": "2357",
+   "name": "BRICK CORNER 1X2X2",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4211109"
+  },
+  {
+   "part": "3700",
+   "name": "TECHNIC BRICK 1X2, Ø4.9",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4211111"
+  },
+  {
+   "part": "3623",
+   "name": "PLATE 1X3",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4211133"
+  },
+  {
+   "part": "3040",
+   "name": "ROOF TILE 1X2/45°",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4211135"
+  },
+  {
+   "part": "32018",
+   "name": "TECHNIC BRICK 1X14, Ø4,9",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4211137"
+  },
+  {
+   "part": "3701",
+   "name": "TECHNIC BRICK 1X4, Ø4,9",
+   "color": "Dark Stone Grey",
+   "qty": 8,
+   "element": "4213607"
+  },
+  {
+   "part": "4460",
+   "name": "ROOF TILE 1X2X3/73°",
+   "color": "Dark Stone Grey",
+   "qty": 6,
+   "element": "4221745"
+  },
+  {
+   "part": "6082",
+   "name": "MOUNTAIN BOTTOM 4X10X6",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "4279446"
+  },
+  {
+   "part": "54200",
+   "name": "ROOF TILE 1X1X2/3, ABS",
+   "color": "Dark Stone Grey",
+   "qty": 20,
+   "element": "4504378"
+  },
+  {
+   "part": "42284",
+   "name": "ROCK 4X4X1 1/3 UPPER PART",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "4506778"
+  },
+  {
+   "part": "42291",
+   "name": "ROCK 4X4X1 2/3 LOWER PART",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "4506779"
+  },
+  {
+   "part": "50304",
+   "name": "RIGHT PLATE 3X8 W/ANGLE",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4529727"
+  },
+  {
+   "part": "85984",
+   "name": "ROOF TILE 1 X 2 X 2/3, ABS",
+   "color": "Dark Stone Grey",
+   "qty": 12,
+   "element": "4567887"
+  },
+  {
+   "part": "63864",
+   "name": "FLAT TILE 1X3",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4568734"
+  },
+  {
+   "part": "4490",
+   "name": "BRICK W. BOW 1X3",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4652259"
+  },
+  {
+   "part": "15535",
+   "name": "FLAT TILE 2X2 ROUND W. HOLE Ø4.85",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6055313"
+  },
+  {
+   "part": "15571",
+   "name": "END RIDGED TILE 1X2/45°",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6076203"
+  },
+  {
+   "part": "60479",
+   "name": "PLATE 1X12",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6133611"
+  },
+  {
+   "part": "22888",
+   "name": "1/2 CIRCLE PLATE 4X8",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "6141856"
+  },
+  {
+   "part": "31493",
+   "name": "BRICK 1X2 WITH CROSS HOLE",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "6178919"
+  },
+  {
+   "part": "35480",
+   "name": "PLATE 1X2, ROUNDED, NO. 1",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "6221607"
+  },
+  {
+   "part": "13548",
+   "name": "ROOF TILE 2X2X1 45 DEGR. - BOT. 45 DEGR.",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6227909"
+  },
+  {
+   "part": "92947",
+   "name": "PROFILE BRICK Ø15.83 W. CROSS",
+   "color": "Dark Stone Grey",
+   "qty": 5,
+   "element": "6268169"
+  },
+  {
+   "part": "38583",
+   "name": "WINDOW ARCH",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6292417"
+  },
+  {
+   "part": "49132",
+   "name": "2X1 ST.Ø4.9 HOLE W. HALF BEAM",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "6324639"
+  },
+  {
+   "part": "67446",
+   "name": "WHEEL BEARING 2X4X1 1/3 W/ CROSS HOLE",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6335115"
+  },
+  {
+   "part": "79393",
+   "name": "TILE 3X3, W/ BOW",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6393306"
+  },
+  {
+   "part": "73562",
+   "name": "BRICK W/ PLATE 2X3X1 1/3",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6395363"
+  },
+  {
+   "part": "78443",
+   "name": "LEFT PLATE, 2X6, DEG. 9",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6448323"
+  },
+  {
+   "part": "3668",
+   "name": "WHEEL BEARING 2X6X1 1/3 W/ CROSS HOLE",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6454959"
+  },
+  {
+   "part": "28973",
+   "name": "ANG.BRICK 5X5, Ø4,85",
+   "color": "Dark Stone Grey",
+   "qty": 5,
+   "element": "6477164"
+  },
+  {
+   "part": "2752",
+   "name": "ROOF TILE 2X3/25° INV.",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6533357"
+  },
+  {
+   "part": "32316",
+   "name": "TECHNIC 5M BEAM",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4210686"
+  },
+  {
+   "part": "32523",
+   "name": "TECHNIC 3M BEAM",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "4210751"
+  },
+  {
+   "part": "55013",
+   "name": "CROSS AXLE 8M WITH END STOP",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "4499858"
+  },
+  {
+   "part": "59443",
+   "name": "CROSS AXLE, EXTENSION, 2M",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "4516546"
+  },
+  {
+   "part": "64290",
+   "name": "TECHNIC 11M BEAM",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "4603472"
+  },
+  {
+   "part": "64289",
+   "name": "TECHNIC 9M BEAM",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "4645730"
+  },
+  {
+   "part": "11214",
+   "name": "CON. BUSH 2M FR. + CROSS AXLE",
+   "color": "Dark Stone Grey",
+   "qty": 10,
+   "element": "6015356"
+  },
+  {
+   "part": "87083",
+   "name": "CROSS AXLE 4M WITH END STOP",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "6083620"
+  },
+  {
+   "part": "18654",
+   "name": "BEAM 1X1",
+   "color": "Dark Stone Grey",
+   "qty": 9,
+   "element": "6100030"
+  },
+  {
+   "part": "24505",
+   "name": "GEAR WHEEL Z24",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6133119"
+  },
+  {
+   "part": "22961",
+   "name": "BEAM 1M W/CROSS AXLE",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6135014"
+  },
+  {
+   "part": "40146",
+   "name": "CROSS BLOCK 90°",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "6261374"
+  },
+  {
+   "part": "40147",
+   "name": "BEAM 1X2 W/CROSS AND HOLE",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6265093"
+  },
+  {
+   "part": "39790",
+   "name": "FRAME 11X15",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "6265646"
+  },
+  {
+   "part": "42137",
+   "name": "TECHNIC ANG. BEAM 4X2 90 DEG",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6271830"
+  },
+  {
+   "part": "42796",
+   "name": "CROSS BLOCK 3M",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6273715"
+  },
+  {
+   "part": "65487",
+   "name": "SINGLE BUSH 2 MODULE, DIA. 4,9",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6282144"
+  },
+  {
+   "part": "42127",
+   "name": "ANGLE ELEMENT, 0 DEGREES [1]",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6296856"
+  },
+  {
+   "part": "49133",
+   "name": "CROSS HOLES W/ DOUBLE, DIA. 3.2 SHAFT",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6310174"
+  },
+  {
+   "part": "39793",
+   "name": "FRAME 3X3",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "6317653"
+  },
+  {
+   "part": "67325",
+   "name": "BEAM 1 MODULE W/ 3 BALLS, DIA. 5,9",
+   "color": "Dark Stone Grey",
+   "qty": 3,
+   "element": "6359227"
+  },
+  {
+   "part": "80477",
+   "name": "4.85 BUSH 3 M, FRICTION, W/ 5.9 BALL",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6365695"
+  },
+  {
+   "part": "42195",
+   "name": "CROSS AXLE, EXTENSION, 3M",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "6391550"
+  },
+  {
+   "part": "89678",
+   "name": "4.85 BUSH FRICTION W/ KNOB",
+   "color": "Dark Stone Grey",
+   "qty": 8,
+   "element": "6395635"
+  },
+  {
+   "part": "71710",
+   "name": "BEAM 15 MODULE, W/ 4.85 HOLE, NO. 1",
+   "color": "Dark Stone Grey",
+   "qty": 6,
+   "element": "6396963"
+  },
+  {
+   "part": "73507",
+   "name": "BEAM 11 MODULE, W/ 4.85 HOLE, NO. 1",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6432384"
+  },
+  {
+   "part": "2391",
+   "name": "BEAM 7 MODULE, W/ 4.85 HOLE, NO. 1",
+   "color": "Dark Stone Grey",
+   "qty": 1,
+   "element": "6432397"
+  },
+  {
+   "part": "3167",
+   "name": "BEAM U-FRAME, 2X3, NO. 1",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6475314"
+  },
+  {
+   "part": "2457",
+   "name": "PANEL 3X4 W/ ANGLE, DEG. 157.5",
+   "color": "Dark Stone Grey",
+   "qty": 4,
+   "element": "6510093"
+  },
+  {
+   "part": "2387",
+   "name": "LEFT BASE PLATE 2X3, W/ CROSS HOLE",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6510994"
+  },
+  {
+   "part": "2389",
+   "name": "RIGHT BASE PLATE 2X3, W/ CROSS HOLE",
+   "color": "Dark Stone Grey",
+   "qty": 2,
+   "element": "6513877"
+  },
+  {
+   "part": "24866",
+   "name": "FLOWER 1X1",
+   "color": "Flame Yellowish Orange",
+   "qty": 3,
+   "element": "6209681"
+  },
+  {
+   "part": "33847",
+   "name": "ROOF TILE 1X1X2/3, NO. 1",
+   "color": "Gold Ink",
+   "qty": 3,
+   "element": "6191668"
+  },
+  {
+   "part": "3021",
+   "name": "PLATE 2X3",
+   "color": "Medium Azur",
+   "qty": 1,
+   "element": "4619513"
+  },
+  {
+   "part": "54200",
+   "name": "ROOF TILE 1X1X2/3, ABS",
+   "color": "Medium Azur",
+   "qty": 3,
+   "element": "4619520"
+  },
+  {
+   "part": "3040",
+   "name": "ROOF TILE 1X2/45°",
+   "color": "Medium Azur",
+   "qty": 1,
+   "element": "4619655"
+  },
+  {
+   "part": "3022",
+   "name": "PLATE 2X2",
+   "color": "Medium Azur",
+   "qty": 3,
+   "element": "4625032"
+  },
+  {
+   "part": "3069",
+   "name": "FLAT TILE 1X2",
+   "color": "Medium Azur",
+   "qty": 1,
+   "element": "4649741"
+  },
+  {
+   "part": "63864",
+   "name": "FLAT TILE 1X3",
+   "color": "Medium Azur",
+   "qty": 1,
+   "element": "6097492"
+  },
+  {
+   "part": "6141",
+   "name": "PLATE 1X1 ROUND",
+   "color": "Medium Azur",
+   "qty": 8,
+   "element": "6102986"
+  },
+  {
+   "part": "4032",
+   "name": "PLATE 2X2 ROUND",
+   "color": "Medium Azur",
+   "qty": 1,
+   "element": "6109752"
+  },
+  {
+   "part": "6541",
+   "name": "TECHNIC BRICK 1X1",
+   "color": "Medium Azur",
+   "qty": 1,
+   "element": "6145253"
+  },
+  {
+   "part": "6143",
+   "name": "BRICK Ø16 W. CROSS",
+   "color": "Medium Azur",
+   "qty": 1,
+   "element": "6224282"
+  },
+  {
+   "part": "35381",
+   "name": "FLAT TILE 1X1, ROUND",
+   "color": "Medium Azur",
+   "qty": 8,
+   "element": "6322819"
+  },
+  {
+   "part": "42128",
+   "name": "ANGLE ELEMENT, 157,5 DEGR. [3]",
+   "color": "Medium Azur",
+   "qty": 3,
+   "element": "6261392"
+  },
+  {
+   "part": "87079",
+   "name": "FLAT TILE 2X4",
+   "color": "Medium Nougat",
+   "qty": 2,
+   "element": "6218359"
+  },
+  {
+   "part": "77601",
+   "name": "MINI LOWER PART",
+   "color": "Medium Nougat",
+   "qty": 1,
+   "element": "6467618"
+  },
+  {
+   "part": "2419",
+   "name": "CORNER PLATE 3X6",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211352"
+  },
+  {
+   "part": "2420",
+   "name": "CORNER PLATE 1X2X2",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211353"
+  },
+  {
+   "part": "2431",
+   "name": "FLAT TILE 1X4",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211356"
+  },
+  {
+   "part": "2445",
+   "name": "PLATE 2X12",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211360"
+  },
+  {
+   "part": "2450",
+   "name": "CORNER PLATE 45 DEG. 3X3",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211361"
+  },
+  {
+   "part": "2817",
+   "name": "TECHNIC DOUB. BEARING PL. 2X2",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211376"
+  },
+  {
+   "part": "3001",
+   "name": "BRICK 2X4",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211385"
+  },
+  {
+   "part": "3004",
+   "name": "BRICK 1X2",
+   "color": "Medium Stone Grey",
+   "qty": 8,
+   "element": "4211388"
+  },
+  {
+   "part": "3005",
+   "name": "BRICK 1X1",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211389"
+  },
+  {
+   "part": "3009",
+   "name": "BRICK 1X6",
+   "color": "Medium Stone Grey",
+   "qty": 5,
+   "element": "4211393"
+  },
+  {
+   "part": "3010",
+   "name": "BRICK 1X4",
+   "color": "Medium Stone Grey",
+   "qty": 6,
+   "element": "4211394"
+  },
+  {
+   "part": "3020",
+   "name": "PLATE 2X4",
+   "color": "Medium Stone Grey",
+   "qty": 7,
+   "element": "4211395"
+  },
+  {
+   "part": "3021",
+   "name": "PLATE 2X3",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211396"
+  },
+  {
+   "part": "3022",
+   "name": "PLATE 2X2",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4211397"
+  },
+  {
+   "part": "3023",
+   "name": "PLATE 1X2",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211398"
+  },
+  {
+   "part": "3024",
+   "name": "PLATE 1X1",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211399"
+  },
+  {
+   "part": "3028",
+   "name": "PLATE 6X12",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211400"
+  },
+  {
+   "part": "3029",
+   "name": "PLATE 4X12",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211401"
+  },
+  {
+   "part": "3032",
+   "name": "PLATE 4X6",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211404"
+  },
+  {
+   "part": "3034",
+   "name": "PLATE 2X8",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4211406"
+  },
+  {
+   "part": "3035",
+   "name": "PLATE 4X8",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211407"
+  },
+  {
+   "part": "3036",
+   "name": "PLATE 6X8",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211408"
+  },
+  {
+   "part": "3037",
+   "name": "ROOF TILE 2X4/45°",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4211409"
+  },
+  {
+   "part": "3039",
+   "name": "ROOF TILE 2X2/45°",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211410"
+  },
+  {
+   "part": "3068",
+   "name": "FLAT TILE 2X2",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211413"
+  },
+  {
+   "part": "3070",
+   "name": "FLAT TILE 1X1",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4211415"
+  },
+  {
+   "part": "3176",
+   "name": "COUPLING PLATE 2X2",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4211419"
+  },
+  {
+   "part": "3460",
+   "name": "PLATE 1X8",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211425"
+  },
+  {
+   "part": "3622",
+   "name": "BRICK 1X3",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211428"
+  },
+  {
+   "part": "3623",
+   "name": "PLATE 1X3",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211429"
+  },
+  {
+   "part": "3701",
+   "name": "TECHNIC BRICK 1X4, Ø4,9",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211441"
+  },
+  {
+   "part": "3710",
+   "name": "PLATE 1X4",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4211445"
+  },
+  {
+   "part": "3894",
+   "name": "BRICK 1X6, Ø4,9",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4211466"
+  },
+  {
+   "part": "3957",
+   "name": "WHIP/AERIAL",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4211473"
+  },
+  {
+   "part": "4032",
+   "name": "PLATE 2X2 ROUND",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4211475"
+  },
+  {
+   "part": "4286",
+   "name": "ROOF TILE 1X3/25°",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4211488"
+  },
+  {
+   "part": "6111",
+   "name": "BRICK 1X10",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4211521"
+  },
+  {
+   "part": "6141",
+   "name": "ROUND PLATE 1X1",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211525"
+  },
+  {
+   "part": "6143",
+   "name": "BRICK Ø16 W. CROSS",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211526"
+  },
+  {
+   "part": "6541",
+   "name": "TECHNIC BRICK 1X1",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4211535"
+  },
+  {
+   "part": "6636",
+   "name": "FLAT TILE 1X6",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4211549"
+  },
+  {
+   "part": "3040",
+   "name": "ROOF TILE 1X2/45°",
+   "color": "Medium Stone Grey",
+   "qty": 14,
+   "element": "4211614"
+  },
+  {
+   "part": "30356",
+   "name": "RIGHT WING 6X12",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211617"
+  },
+  {
+   "part": "30414",
+   "name": "BRICK 1X4 W. 4 KNOBS",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211636"
+  },
+  {
+   "part": "43723",
+   "name": "LEFT PLATE 2X3 W/ANGLE",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4211794"
+  },
+  {
+   "part": "3895",
+   "name": "TECHNIC BRICK 1X12, Ø4,9",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4211860"
+  },
+  {
+   "part": "50304",
+   "name": "RIGHT PLATE 3X8 W/ANGLE",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4258273"
+  },
+  {
+   "part": "50305",
+   "name": "LEFT PLATE 3X8 W/ANGLE",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4258275"
+  },
+  {
+   "part": "54383",
+   "name": "RIGHT PLATE 3X6 W. ANGLE",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4282786"
+  },
+  {
+   "part": "54384",
+   "name": "LEFT PLATE 3X6 W ANGLE",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4282789"
+  },
+  {
+   "part": "30363",
+   "name": "ROOF TILE 2X4X1, 18°",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4509915"
+  },
+  {
+   "part": "60474",
+   "name": "PLATE 4X4 ROUND W. SNAP",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4515351"
+  },
+  {
+   "part": "60481",
+   "name": "ROOF TILE 2X1X2",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4515374"
+  },
+  {
+   "part": "54200",
+   "name": "ROOF TILE 1X1X2/3, ABS",
+   "color": "Medium Stone Grey",
+   "qty": 7,
+   "element": "4521921"
+  },
+  {
+   "part": "6564",
+   "name": "RIGHT ROOF TILE 2X3",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4526932"
+  },
+  {
+   "part": "64567",
+   "name": "LIGHT SWORD SHAFT",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4539481"
+  },
+  {
+   "part": "60219",
+   "name": "INV. ROOF TILE 4X6, 3XØ4.9",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4549997"
+  },
+  {
+   "part": "87087",
+   "name": "BRICK 1X1 W. 1 KNOB",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "4558953"
+  },
+  {
+   "part": "85984",
+   "name": "ROOF TILE 1 X 2 X 2/3, ABS",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4568637"
+  },
+  {
+   "part": "92947",
+   "name": "PROFILE BRICK Ø15.83 W. CROSS",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4650645"
+  },
+  {
+   "part": "75904",
+   "name": "HAMMER",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6004729"
+  },
+  {
+   "part": "60477",
+   "name": "ROOF TILE 1X4X1",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6013497"
+  },
+  {
+   "part": "11213",
+   "name": "PLATE 6X6 ROUND WITH TUBE SNAP",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6015349"
+  },
+  {
+   "part": "11477",
+   "name": "PLATE W. BOW 1X2X2/3",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6028813"
+  },
+  {
+   "part": "10247",
+   "name": "PLATE 2X2 + ONE HULE Ø4,8",
+   "color": "Medium Stone Grey",
+   "qty": 8,
+   "element": "6045988"
+  },
+  {
+   "part": "95343",
+   "name": "BUCKET",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6057487"
+  },
+  {
+   "part": "20896",
+   "name": "RIM WIDE 18x14 W. HOLE Ø4.8",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6109684"
+  },
+  {
+   "part": "24201",
+   "name": "PLATE W/ HALF BOW INV. 1X2X2/3",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6144138"
+  },
+  {
+   "part": "27925",
+   "name": "TILE 2X2, W/ BOW",
+   "color": "Medium Stone Grey",
+   "qty": 5,
+   "element": "6163990"
+  },
+  {
+   "part": "26599",
+   "name": "PLATE 2X4, W/ HOLES DIA. 4.85, BOTTOM",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6176242"
+  },
+  {
+   "part": "41632",
+   "name": "LAMP HOLDER",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6281998"
+  },
+  {
+   "part": "35381",
+   "name": "FLAT TILE 1X1, ROUND",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6284071"
+  },
+  {
+   "part": "44860",
+   "name": "PLATE 1X1 W/ HOLDER",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6296894"
+  },
+  {
+   "part": "69729",
+   "name": "TILE 2X6",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6318584"
+  },
+  {
+   "part": "70681",
+   "name": "BRICK 1X3,OUTSIDE HALF ARCH,W/ CUTOUT",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6329117"
+  },
+  {
+   "part": "79393",
+   "name": "TILE 3X3, W/ BOW",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "6385740"
+  },
+  {
+   "part": "80015",
+   "name": "PLATE 5X5, 1/4 CIRCLE, W/ CUT OUT",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6430583"
+  },
+  {
+   "part": "76959",
+   "name": "ROOF TILE 2X2/45 INVERTED",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6435857"
+  },
+  {
+   "part": "2752",
+   "name": "ROOF TILE 2X3/25° INV.",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6435930"
+  },
+  {
+   "part": "3484",
+   "name": "STICK Ø 3.2 W/ HOLDER",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6439041"
+  },
+  {
+   "part": "72140",
+   "name": "BOW 1/4 4X4X1",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6452524"
+  },
+  {
+   "part": "3477",
+   "name": "TILE 4X4, W/ BOW, NO. 5",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6458164"
+  },
+  {
+   "part": "3632",
+   "name": "LEFT WING 6X12",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6535639"
+  },
+  {
+   "part": "4697",
+   "name": "T-PIECE",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211508"
+  },
+  {
+   "part": "32073",
+   "name": "CROSS AXLE 5M",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4211639"
+  },
+  {
+   "part": "32316",
+   "name": "TECHNIC 5M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "4211651"
+  },
+  {
+   "part": "32523",
+   "name": "TECHNIC 3M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 6,
+   "element": "4211655"
+  },
+  {
+   "part": "32526",
+   "name": "TECHNIC ANG. BEAM 3X5 90 DEG.",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4211713"
+  },
+  {
+   "part": "3673",
+   "name": "CONNECTOR PEG",
+   "color": "Medium Stone Grey",
+   "qty": 28,
+   "element": "4211807"
+  },
+  {
+   "part": "4519",
+   "name": "CROSS AXLE 3M",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4211815"
+  },
+  {
+   "part": "43857",
+   "name": "TECHNIC 2M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4211862"
+  },
+  {
+   "part": "32524",
+   "name": "TECHNIC 7M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4495930"
+  },
+  {
+   "part": "59443",
+   "name": "CROSS AXLE, EXTENSION, 2M",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "4512360"
+  },
+  {
+   "part": "41239",
+   "name": "TECHNIC 13M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 7,
+   "element": "4522934"
+  },
+  {
+   "part": "60485",
+   "name": "CROSS AXLE 9M",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "4535768"
+  },
+  {
+   "part": "14720",
+   "name": "BEAM I -FRAME 3X5 90 DEGR. HOLE Ø4.85",
+   "color": "Medium Stone Grey",
+   "qty": 6,
+   "element": "6055519"
+  },
+  {
+   "part": "64289",
+   "name": "TECHNIC 9M BEAM",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "6102449"
+  },
+  {
+   "part": "29219",
+   "name": "TUBE, W/ DOUBLE 4.85 HOLE",
+   "color": "Medium Stone Grey",
+   "qty": 6,
+   "element": "6173127"
+  },
+  {
+   "part": "18654",
+   "name": "BEAM 1X1",
+   "color": "Medium Stone Grey",
+   "qty": 8,
+   "element": "6183784"
+  },
+  {
+   "part": "34432",
+   "name": "GEAR WHEEL 40T",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6195314"
+  },
+  {
+   "part": "15458",
+   "name": "FLAT PANEL 3X11M",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "6250244"
+  },
+  {
+   "part": "40146",
+   "name": "CROSS BLOCK 90°",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6261375"
+  },
+  {
+   "part": "41486",
+   "name": "DOUBLE ANGULAR BEAM 3X7 45°",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6271156"
+  },
+  {
+   "part": "42136",
+   "name": "1/2 BUSH",
+   "color": "Medium Stone Grey",
+   "qty": 10,
+   "element": "6271165"
+  },
+  {
+   "part": "42137",
+   "name": "TECHNIC ANG. BEAM 4X2 90 DEG",
+   "color": "Medium Stone Grey",
+   "qty": 5,
+   "element": "6271831"
+  },
+  {
+   "part": "42798",
+   "name": "BUSH FOR CROSS AXLE",
+   "color": "Medium Stone Grey",
+   "qty": 8,
+   "element": "6275844"
+  },
+  {
+   "part": "42160",
+   "name": "TECHNIC ANGULAR BEAM 3X7",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "6276836"
+  },
+  {
+   "part": "42142",
+   "name": "DOUBLE CROSS BLOCK",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6276969"
+  },
+  {
+   "part": "42165",
+   "name": "TECHNIC ANGULAR BEAM 4X4",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6278129"
+  },
+  {
+   "part": "42127",
+   "name": "ANGLE ELEMENT, 0 DEGREES [1]",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "6296859"
+  },
+  {
+   "part": "49130",
+   "name": "Angular beam 90degr. w.4 snaps",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "6313453"
+  },
+  {
+   "part": "49750",
+   "name": "WEDGE-BELT WHEEL Ø24",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6321743"
+  },
+  {
+   "part": "65304",
+   "name": "2M FRIC. SNAP W/CROSS HOLE",
+   "color": "Medium Stone Grey",
+   "qty": 12,
+   "element": "6321747"
+  },
+  {
+   "part": "77765",
+   "name": "4.85 BUSH 3 MODULE, W/ END STOP",
+   "color": "Medium Stone Grey",
+   "qty": 8,
+   "element": "6338962"
+  },
+  {
+   "part": "6575",
+   "name": "COMB WHEEL",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6345502"
+  },
+  {
+   "part": "42134",
+   "name": "ANGLE ELEMENT, 180 DEGREES [2]",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "6346487"
+  },
+  {
+   "part": "69819",
+   "name": "TECHNIC CROSS BLOCK, FORK 2X2",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6349478"
+  },
+  {
+   "part": "73507",
+   "name": "BEAM 11 MODULE, W/ 4.85 HOLE, NO. 1",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6362250"
+  },
+  {
+   "part": "42135",
+   "name": "CATCH W. CROSS HOLE",
+   "color": "Medium Stone Grey",
+   "qty": 1,
+   "element": "6380605"
+  },
+  {
+   "part": "2393",
+   "name": "BEAM 3 MODULE, W/ 4.85 BUSH, NO. 1",
+   "color": "Medium Stone Grey",
+   "qty": 10,
+   "element": "6408168"
+  },
+  {
+   "part": "3985",
+   "name": "BALL W. CROSS AXLE",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6443149"
+  },
+  {
+   "part": "5713",
+   "name": "BEAM 1 MODULE, W/ CROSS AXLE 3M",
+   "color": "Medium Stone Grey",
+   "qty": 3,
+   "element": "6484902"
+  },
+  {
+   "part": "43500",
+   "name": "LEFT PANEL 2X5 (NR 22)",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6524692"
+  },
+  {
+   "part": "5429",
+   "name": "ANGLE BEAM 3X13X6",
+   "color": "Medium Stone Grey",
+   "qty": 2,
+   "element": "6534865"
+  },
+  {
+   "part": "80286",
+   "name": "SHELL 5X1X2, W/ CROSS HOLE",
+   "color": "Medium Stone Grey",
+   "qty": 4,
+   "element": "6534870"
+  },
+  {
+   "part": "7229",
+   "name": "BEAM 3 MODULE, W/ CROSS HOLE",
+   "color": "Medium Stone Grey",
+   "qty": 5,
+   "element": "6540763"
+  },
+  {
+   "part": "65514",
+   "name": "BEARING ELEMENT 2X2 W.D. SNAP",
+   "color": "Multicombination",
+   "qty": 2,
+   "element": "6405646"
+  },
+  {
+   "part": "3023",
+   "name": "PLATE 1X2",
+   "color": "Nougat",
+   "qty": 2,
+   "element": "6330401"
+  },
+  {
+   "part": "41768",
+   "name": "LEFT BRICK 2X4 W/ANGLE",
+   "color": "Olive Green",
+   "qty": 1,
+   "element": "6484786"
+  },
+  {
+   "part": "3004",
+   "name": "BRICK 1X2",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "4211149"
+  },
+  {
+   "part": "3023",
+   "name": "PLATE 1X2",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "4211150"
+  },
+  {
+   "part": "3069",
+   "name": "FLAT TILE 1X2",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "4211151"
+  },
+  {
+   "part": "3020",
+   "name": "PLATE 2X4",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "4211186"
+  },
+  {
+   "part": "3710",
+   "name": "PLATE 1X4",
+   "color": "Reddish Brown",
+   "qty": 4,
+   "element": "4211190"
+  },
+  {
+   "part": "3040",
+   "name": "ROOF TILE 1X2/45°",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "4211199"
+  },
+  {
+   "part": "2357",
+   "name": "BRICK CORNER 1X2X2",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "4211200"
+  },
+  {
+   "part": "3039",
+   "name": "ROOF TILE 2X2/45°",
+   "color": "Reddish Brown",
+   "qty": 3,
+   "element": "4211202"
+  },
+  {
+   "part": "6636",
+   "name": "FLAT TILE 1X6",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "4211204"
+  },
+  {
+   "part": "3034",
+   "name": "PLATE 2X8",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "4211211"
+  },
+  {
+   "part": "3665",
+   "name": "ROOF TILE 1X2 INV.",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "4211222"
+  },
+  {
+   "part": "3010",
+   "name": "BRICK 1X4",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "4211225"
+  },
+  {
+   "part": "3070",
+   "name": "FLAT TILE 1X1",
+   "color": "Reddish Brown",
+   "qty": 3,
+   "element": "4211288"
+  },
+  {
+   "part": "6141",
+   "name": "ROUND PLATE 1X1",
+   "color": "Reddish Brown",
+   "qty": 3,
+   "element": "4216581"
+  },
+  {
+   "part": "3022",
+   "name": "PLATE 2X2",
+   "color": "Reddish Brown",
+   "qty": 6,
+   "element": "4216695"
+  },
+  {
+   "part": "30363",
+   "name": "ROOF TILE 2X4X1, 18°",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "4225869"
+  },
+  {
+   "part": "3008",
+   "name": "BRICK 1X8",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "4263776"
+  },
+  {
+   "part": "3701",
+   "name": "TECHNIC BRICK 1X4, Ø4,9",
+   "color": "Reddish Brown",
+   "qty": 4,
+   "element": "4267994"
+  },
+  {
+   "part": "4460",
+   "name": "ROOF TILE 1X2X3/73°",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "4270470"
+  },
+  {
+   "part": "3032",
+   "name": "PLATE 4X6",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "4271874"
+  },
+  {
+   "part": "54200",
+   "name": "ROOF TILE 1X1X2/3, ABS",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "4504376"
+  },
+  {
+   "part": "3747",
+   "name": "ROOF TILE 2X3/25° INV.",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "4508616"
+  },
+  {
+   "part": "87580",
+   "name": "PLATE 2X2 W 1 KNOB",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "4565394"
+  },
+  {
+   "part": "60481",
+   "name": "ROOF TILE 2X1X2",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "4629736"
+  },
+  {
+   "part": "85984",
+   "name": "ROOF TILE 1 X 2 X 2/3, ABS",
+   "color": "Reddish Brown",
+   "qty": 3,
+   "element": "6035291"
+  },
+  {
+   "part": "92947",
+   "name": "PROFILE BRICK Ø15.83 W. CROSS",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "6036503"
+  },
+  {
+   "part": "93604",
+   "name": "PLATE W. BOW 3X4X2/3 W. KNOBS",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "6079687"
+  },
+  {
+   "part": "15573",
+   "name": "PLATE 1X2, W/ 1 KNOB",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "6092590"
+  },
+  {
+   "part": "60478",
+   "name": "PLATE 1X2 W/SHAFT Ø3.2",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "6102975"
+  },
+  {
+   "part": "15068",
+   "name": "PLATE W. BOW  2X2X2/3",
+   "color": "Reddish Brown",
+   "qty": 3,
+   "element": "6146858"
+  },
+  {
+   "part": "35480",
+   "name": "PLATE 1X2, ROUNDED, NO. 1",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "6248944"
+  },
+  {
+   "part": "60477",
+   "name": "ROOF TILE 1X4X1",
+   "color": "Reddish Brown",
+   "qty": 3,
+   "element": "6310852"
+  },
+  {
+   "part": "42923",
+   "name": "PLATE 2X1 W/HOLDER,VERTICAL",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "6338135"
+  },
+  {
+   "part": "3033",
+   "name": "PLATE 6X10",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "6338230"
+  },
+  {
+   "part": "44842",
+   "name": "PLATE 1X1 W. UP RIGHT HOLDER",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "6348057"
+  },
+  {
+   "part": "6180",
+   "name": "PLATE 4X6 W. 12 KNOBS",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "6370000"
+  },
+  {
+   "part": "3441",
+   "name": "1X1 DECORATION TOP, NO. 2",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "6438899"
+  },
+  {
+   "part": "3477",
+   "name": "TILE 4X4, W/ BOW, NO. 5",
+   "color": "Reddish Brown",
+   "qty": 4,
+   "element": "6458167"
+  },
+  {
+   "part": "54782",
+   "name": "WALL ELEMENT 2X4X6, ICEBERG",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "6470002"
+  },
+  {
+   "part": "30036",
+   "name": "WING PROFILE 6X8X 2/3",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "6486926"
+  },
+  {
+   "part": "54384",
+   "name": "LEFT PLATE 3X6 W ANGLE",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "6503730"
+  },
+  {
+   "part": "54383",
+   "name": "RIGHT PLATE 3X6 W. ANGLE",
+   "color": "Reddish Brown",
+   "qty": 1,
+   "element": "6503731"
+  },
+  {
+   "part": "59443",
+   "name": "CROSS AXLE, EXTENSION, 2M",
+   "color": "Reddish Brown",
+   "qty": 8,
+   "element": "4531751"
+  },
+  {
+   "part": "32523",
+   "name": "TECHNIC 3M BEAM",
+   "color": "Reddish Brown",
+   "qty": 4,
+   "element": "6121726"
+  },
+  {
+   "part": "24316",
+   "name": "CROSS AXLE, 3 MODULE, W/ END STOP",
+   "color": "Reddish Brown",
+   "qty": 4,
+   "element": "6135494"
+  },
+  {
+   "part": "15462",
+   "name": "CROSS AXLE 5M WITH END STOP",
+   "color": "Reddish Brown",
+   "qty": 5,
+   "element": "6159763"
+  },
+  {
+   "part": "18654",
+   "name": "BEAM 1X1",
+   "color": "Reddish Brown",
+   "qty": 4,
+   "element": "6170813"
+  },
+  {
+   "part": "32524",
+   "name": "TECHNIC 7M BEAM",
+   "color": "Reddish Brown",
+   "qty": 2,
+   "element": "6179614"
+  },
+  {
+   "part": "64290",
+   "name": "TECHNIC 11M BEAM",
+   "color": "Reddish Brown",
+   "qty": 11,
+   "element": "6365622"
+  },
+  {
+   "part": "64871",
+   "name": "TECHNIC 15M BEAM",
+   "color": "Reddish Brown",
+   "qty": 7,
+   "element": "6502375"
+  },
+  {
+   "part": "76382",
+   "name": "MINI UPPER PART, NO. 7338",
+   "color": "Sand Green",
+   "qty": 1,
+   "element": "6517968"
+  },
+  {
+   "part": "13670",
+   "name": "CROSSAXLE 3M WITH KNOB",
+   "color": "Sand Yellow",
+   "qty": 6,
+   "element": "6031821"
+  },
+  {
+   "part": "40147",
+   "name": "BEAM 1X2 W/CROSS AND HOLE",
+   "color": "Sand Yellow",
+   "qty": 2,
+   "element": "6344864"
+  },
+  {
+   "part": "64648",
+   "name": "FISH W. KNOB",
+   "color": "Silver Metallic",
+   "qty": 2,
+   "element": "4611885"
+  },
+  {
+   "part": "6269",
+   "name": "CUP WITHOUT WREATH",
+   "color": "Silver Metallic",
+   "qty": 1,
+   "element": "6107389"
+  },
+  {
+   "part": "27965",
+   "name": "FLEX TUBE, 21 MODULE, W/ 3.2 HOLE",
+   "color": "Silver Metallic",
+   "qty": 1,
+   "element": "6210590"
+  },
+  {
+   "part": "79741",
+   "name": "FORK, NO. 1",
+   "color": "Silver Metallic",
+   "qty": 1,
+   "element": "6361354"
+  },
+  {
+   "part": "80179",
+   "name": "SPOON, NO. 1",
+   "color": "Silver Metallic",
+   "qty": 1,
+   "element": "6363148"
+  },
+  {
+   "part": "79811",
+   "name": "MINI CLEAVER W/ DIA. 3,2, SHAFT",
+   "color": "Silver Metallic",
+   "qty": 1,
+   "element": "6363149"
+  },
+  {
+   "part": "35382",
+   "name": "BRICK 1X1",
+   "color": "Transparent",
+   "qty": 1,
+   "element": "6514207"
+  },
+  {
+   "part": "34823",
+   "name": "PLATE 1X1 ROUND",
+   "color": "Transparent Yellow",
+   "qty": 1,
+   "element": "6514056"
+  },
+  {
+   "part": "4528",
+   "name": "PAN",
+   "color": "Warm Gold",
+   "qty": 4,
+   "element": "6138068"
+  },
+  {
+   "part": "29176",
+   "name": "HANDLE",
+   "color": "Warm Gold",
+   "qty": 2,
+   "element": "6245278"
+  },
+  {
+   "part": "92290",
+   "name": "TRIDENT W. Ø3.2 SHAFT",
+   "color": "Warm Gold",
+   "qty": 1,
+   "element": "6270116"
+  },
+  {
+   "part": "3024",
+   "name": "PLATE 1X1",
+   "color": "White",
+   "qty": 1,
+   "element": "302401"
+  },
+  {
+   "part": "3795",
+   "name": "PLATE 2X6",
+   "color": "White",
+   "qty": 2,
+   "element": "379501"
+  },
+  {
+   "part": "6141",
+   "name": "ROUND PLATE 1X1",
+   "color": "White",
+   "qty": 3,
+   "element": "614101"
+  },
+  {
+   "part": "87079",
+   "name": "FLAT TILE 2X4",
+   "color": "White",
+   "qty": 2,
+   "element": "4560178"
+  },
+  {
+   "part": "56903",
+   "name": "RIM NARROW, DIA. 18X7, W/ CROSS",
+   "color": "White",
+   "qty": 4,
+   "element": "6013484"
+  },
+  {
+   "part": "18674",
+   "name": "PLATE ROUND W. 1 KNOB",
+   "color": "White",
+   "qty": 1,
+   "element": "6093053"
+  },
+  {
+   "part": "24946",
+   "name": "EGG NO. 1",
+   "color": "White",
+   "qty": 2,
+   "element": "6143595"
+  },
+  {
+   "part": "35381",
+   "name": "FLAT TILE 1X1, ROUND",
+   "color": "White",
+   "qty": 1,
+   "element": "6284572"
+  },
+  {
+   "part": "65090",
+   "name": "FLL MAT, 45829",
+   "color": "White",
+   "qty": 1,
+   "element": "6562303"
+  },
+  {
+   "part": "18654",
+   "name": "BEAM 1X1",
+   "color": "White",
+   "qty": 1,
+   "element": "6177114"
+  },
+  {
+   "part": "39794",
+   "name": "FRAME 7X11",
+   "color": "White",
+   "qty": 1,
+   "element": "6247435"
+  },
+  {
+   "part": "65249",
+   "name": "4.85 BUSH, W/ 2 MODULE CROSS AXLE",
+   "color": "White",
+   "qty": 4,
+   "element": "6289797"
+  },
+  {
+   "part": "4274",
+   "name": "CONNECTOR PEG W. KNOB",
+   "color": "White",
+   "qty": 4,
+   "element": "6388018"
+  },
+  {
+   "part": "7229",
+   "name": "BEAM 3 MODULE, W/ CROSS HOLE",
+   "color": "White",
+   "qty": 1,
+   "element": "6529874"
+  }
+ ]
+}
