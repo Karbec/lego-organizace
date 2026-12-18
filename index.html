@@ -106,6 +106,8 @@
           <button class="btn" id="plus">+</button>
         </div>
         <div class="muted" id="dQtyHint"></div>
+        <div class="minrow"><label for="dMin">Minimum</label><input id="dMin" type="number" min="0" inputmode="numeric" placeholder="–">
+          <span class="muted" id="dMinHint"></span></div>
       </div>
       <div class="field">
         <div class="loc2">
@@ -204,6 +206,7 @@
     <div id="camStatus" class="muted"></div>
     <button class="btn" data-act="feedback"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Nefunguje to? Odeslat zpětnou vazbu</button>
     <div id="camRes" class="list" hidden></div>
+    <label class="btn" id="camMore" hidden><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Přidat pohled z jiné strany (přesnější)<input type="file" accept="image/*" capture="environment" hidden id="camMoreInput"></label>
     <div id="binRes" hidden>
       <div class="list" id="binList"></div>
       <div class="multiFoot">
@@ -248,6 +251,13 @@
       <canvas id="ghQr" width="200" height="200" style="background:#fff;border-radius:8px"></canvas>
       <div class="muted" style="flex:1;min-width:160px">Naskenuj fotoaparátem telefonu – stránka se otevře rovnou připojená.
         QR obsahuje token, nikomu ho neukazuj.</div>
+    </div>
+    <h3>Nákupy</h3>
+    <div class="muted" id="shopInfo"></div>
+    <div class="row">
+      <button class="btn" id="shopShow"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Ukázat chybějící</button>
+      <button class="btn" id="shopXml"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>BrickLink Wanted List</button>
+      <button class="btn" id="shopCsv"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Tabulka CSV</button>
     </div>
     <h3>Záloha</h3>
     <div class="muted" id="syncInfo"></div>

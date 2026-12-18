@@ -83,7 +83,13 @@ přidá do evidence – volitelně rovnou do zvolené krabičky.
 V aplikaci Katasymbol vlož obrázek na štítek 30 × 20 mm. QR kód otevře obsah krabičky nebo detail dílku.
 
 ## Rozpoznání dílku
-Fotka se pošle službě [Brickognize](https://brickognize.com), která vrátí nejpravděpodobnější dílky.
+Fotka se pošle službě [Brickognize](https://brickognize.com), která vrátí nejpravděpodobnější dílky a odhad barvy.
+Stránka podle barvy rovnou vybere správnou barevnou variantu dílku a dílky, které máš ve sbírce, posune výš.
+Při nejistém výsledku přidej *pohled z jiné strany* – víc fotek téhož dílku zvyšuje přesnost.
+
+## Hlídání minima a nákupy
+U dílku nastav *Minimum*. Dílky pod minimem mají červený odznak a jsou ve filtru *Doobjednat*.
+V *⋯ → Nákupy* se stáhne BrickLink Wanted List (XML, jde nahrát na BrickLink) nebo tabulka CSV.
 
 ## Úprava dat
 Inventáře sad jsou v `build/sets/*.json`. Po změně spusť:

@@ -120,7 +120,8 @@ class Handler(SimpleHTTPRequestHandler):
     def proxy_recognize(self):
         # POST /api/recognize – záloha, když telefon nedosáhne na Brickognize přímo
         body = self.rfile.read(int(self.headers.get('Content-Length', 0)))
-        req = urllib.request.Request('https://api.brickognize.com/predict/parts/', data=body, method='POST',
+        qs = self.path.split('?', 1)[1] if '?' in self.path else ''
+        req = urllib.request.Request('https://api.brickognize.com/predict/parts/' + ('?' + qs if qs else ''), data=body, method='POST',
                                      headers={'Content-Type': self.headers.get('Content-Type', '')})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -136,7 +137,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         if self.path == '/api/feedback':
             return self.save_feedback()
-        if self.path == '/api/recognize':
+        if self.path.split('?')[0] == '/api/recognize':
             return self.proxy_recognize()
         # POST /api/items  {"id": ..., "value": {...} | null}  (stejně /api/custom, /api/meta)
         kind = {'/api/items': 'items', '/api/custom': 'custom', '/api/meta': 'meta'}.get(self.path)

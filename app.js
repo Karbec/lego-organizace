@@ -235,8 +235,12 @@ Object.values(custom).forEach(addCustom);
 
 // ---------- filtry ----------
 const state = { q:'', src:'vse', cat:'', sort:'cat', limit:80 };
+// ---------- hlídání minima ----------
+const isLow = p => rec(p).min > 0 && qtyOf(p) < rec(p).min;
+const missing = p => Math.max(0, (rec(p).min || 0) - qtyOf(p));
 function srcOptions() {
-  const o = [['vse','Vše'], ['mam','Co mám'], ['bez','Bez krabičky']];
+  const low = PARTS.filter(isLow).length;
+  const o = [['vse','Vše'], ['mam','Co mám'], ['bez','Bez krabičky'], ['low', `Doobjednat (${low})`]];
   for (const s of SETS) o.push(['set:' + s.id, (s.fll ? 'FLL ' + s.season + ' – ' : '') + s.name + (meta.owned[s.id] ? ` (${meta.owned[s.id]}×)` : '')]);
   o.push(['technic','Technic katalog'], ['vlastni','Vlastní (z rozpoznání)']);
   return o;
@@ -245,6 +249,7 @@ function matchSrc(p) {
   const s = state.src;
   if (s === 'mam') return qtyOf(p) > 0;
   if (s === 'bez') return qtyOf(p) > 0 && !rec(p).loc;
+  if (s === 'low') return isLow(p);
   if (s.startsWith('set:')) return !!p.sets[s.slice(4)];
   if (s === 'technic') return p.id.startsWith('ld-');
   if (s === 'vlastni') return !!p.custom;
@@ -311,7 +316,7 @@ function render() {
   $('#grid').innerHTML = shown.length ? shown.map(p => {
     const q = qtyOf(p), r = rec(p);
     return `<button class="card" data-id="${esc(p.id)}">
-      ${q > 0 ? `<span class="badge">${q}×</span>` : ''}
+      ${q > 0 || isLow(p) ? `<span class="badge ${isLow(p) ? 'low' : ''}" ${isLow(p) ? `title="pod minimem ${rec(p).min}"` : ''}>${q}×</span>` : ''}
       <div class="thumb">${thumbHtml(p)}</div>
       <div class="nm">${esc(p.title)}</div>
       <div class="meta">#${esc(p.bl || p.part || '')}${p.element ? ' · ' + COLORS[p.color]?.[0] : ''}</div>
@@ -490,7 +495,10 @@ function openPart(p) {
     $('#vmsg').innerHTML = src ? `<img src="${esc(src)}" alt="">` : 'Pro tento díl není 3D model.';
   }
 }
+$('#dMin').addEventListener('input', e => { update('min', Math.max(0, parseInt(e.target.value) || 0)); render(); });
 function updateQtyHint() {
+  $('#dMin').value = rec(cur).min || '';
+  $('#dMinHint').textContent = isLow(cur) ? `Chybí ${missing(cur)} ks do minima – je v seznamu Doobjednat.` : '';
   const s = setQty(cur), manual = rec(cur).qty != null;
   $('#dQtyHint').innerHTML = manual ? `Upraveno ručně (ze sad by bylo ${s}) · <a href="#" id="qtyReset">vrátit</a>` : s ? `Spočítáno z tvých sad` : '';
 }
@@ -505,7 +513,7 @@ $('#dColors').addEventListener('click', e => {
 });
 function setRec(p, field, value) {
   const r = store[p.id] = { ...rec(p), [field]: value };
-  for (const k of ['loc', 'note']) if (!r[k]) delete r[k];
+  for (const k of ['loc', 'note', 'min']) if (!r[k]) delete r[k];
   if (r.qty == null || r.qty === setQty(p)) delete r.qty;
   if (!Object.keys(r).length) delete store[p.id];
   saveItem(p.id);
@@ -914,7 +922,7 @@ async function downloadAllBoxLabels() {
 }
 
 // ---------- rozpoznání dílku (Brickognize) ----------
-let stream = null, camResults = [];
+let stream = null, camResults = [], camViews = [], camColors = [];
 const TIPS = {
   one: 'Tip: jeden dílek na světlém jednobarevném podkladu, ostře a zblízka.',
   many: 'Tip: rozlož dílky na světlý jednobarevný podklad (papír) tak, aby se nedotýkaly, a vyfoť shora.',
@@ -922,6 +930,7 @@ const TIPS = {
 };
 let camMode = 'one';
 function resetCam() {
+  $('#camMore').hidden = true; camViews = [];
   $('#camRes').hidden = true; $('#multiRes').hidden = true; $('#binRes').hidden = true; $('#camOverlay').hidden = true;
   $('#camStatus').textContent = ''; $('#camPrev').style.display = 'none';
 }
@@ -954,7 +963,7 @@ $('#snapBtn').onclick = () => {
   c.toBlob(b => { stopLive(); recognize(b); }, 'image/jpeg', 0.9);
 };
 async function shrink(file, max = 1024) {
-  const img = await createImageBitmap(file);
+  const img = await createImageBitmap(file, { imageOrientation: 'from-image' });
   const k = Math.min(1, max / Math.max(img.width, img.height));
   const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
@@ -971,20 +980,28 @@ const catalogMatches = id => {
   return PARTS.filter(p => ids.has(p.bl) || ids.has(p.part) || (p.part && ids.has(p.part.replace(/[a-z]$/, ''))));
 };
 $$('[data-cam]').forEach(inp => inp.onchange = () => { const f = inp.files[0]; inp.value = ''; if (f) recognize(f); });
+$('#camMoreInput').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) { f.__extraView = true; recognize(f); } };
 // deník posledních rozpoznávání (pro zpětnou vazbu)
 const recogLog = [];
 let curRecog = null;
-async function predict(blob) {
+// Brickognize: víc kandidátů (přeřadí se podle sbírky), odhad barvy, a víc pohledů téhož dílku najednou
+const PREDICT_QS = '?predict_color=true&top_k_colors=3&top_k_items=20&min_similarity_items=0.3';
+async function predict(blobs) {
   const t0 = performance.now(), calls = curRecog ? curRecog.calls : [];
+  const views = [].concat(blobs);
   const attempt = async (url, via) => {
-    const fd = new FormData(); fd.append('query_image', blob, 'foto.jpg');
-    const r = await fetch(url, { method:'POST', body: fd });
+    const fd = new FormData(); views.forEach((b, i) => fd.append('query_image', b, `foto${i}.jpg`));
+    const r = await fetch(url + PREDICT_QS, { method:'POST', body: fd });
     if (!r.ok) throw new Error(via + ' HTTP ' + r.status);
-    return (await r.json()).items || [];
+    const d = await r.json();
+    const items = (d.items || []).filter(i => !i.type || i.type === 'part');
+    items.colors = d.colors || []; items.listing = d.listing_id;
+    return items;
   };
+  const blob = views[0];
   try {
     const items = await attempt('https://api.brickognize.com/predict/parts/', 'přímo');
-    calls.push({ via: 'přímo', ms: Math.round(performance.now() - t0), bytes: blob.size, top: items.slice(0, 3).map(i => `${i.id} ${Math.round(i.score * 100)}%`) });
+    calls.push({ via: 'přímo', ms: Math.round(performance.now() - t0), bytes: blob.size, views: views.length, top: items.slice(0, 3).map(i => `${i.id} ${Math.round(i.score * 100)}%`), colors: items.colors.map(c => `${c.name} ${Math.round(c.score * 100)}%`) });
     return items;
   } catch (e1) {
     calls.push({ via: 'přímo', error: String(e1), bytes: blob.size });
@@ -995,9 +1012,34 @@ async function predict(blob) {
     return items;
   }
 }
+// barvy z Brickognize (názvy BrickLink) → kódy LDraw z katalogu
+const BL_COLOR_ALIAS = { 'tan': 19, 'dark tan': 28, 'light bluish gray': 71, 'dark bluish gray': 72, 'light gray': 7, 'dark gray': 8,
+  'reddish brown': 70, 'lime': 27, 'medium azure': 322, 'dark azure': 321, 'bright light orange': 191, 'flat silver': 179,
+  'pearl gold': 297, 'trans clear': 47, 'medium blue': 73, 'sand green': 378, 'dark red': 320, 'dark orange': 484, 'magenta': 26 };
+const normColor = n => n.toLowerCase().replace(/grey/g, 'gray').replace(/[_-]+/g, ' ').trim();
+const LD_BY_NAME = Object.fromEntries(Object.entries(window.LDCOLORS).map(([k, [n]]) => [normColor(n), +k]));
+const blColor = name => { const k = normColor(name || ''); return BL_COLOR_ALIAS[k] ?? LD_BY_NAME[k] ?? null; };
+// z dílků katalogu vyber ten v rozpoznané barvě, jinak ten, který mám, jinak první
+function pickColorPart(matches, colors = []) {
+  for (const c of colors) {
+    const code = blColor(c.name);
+    const hit = code != null && matches.find(p => p.color === code);
+    if (hit) return hit;
+  }
+  return matches.find(p => qtyOf(p) > 0) || matches[0] || null;
+}
+const colorText = colors => colors.length ? colors.slice(0, 2).map(c => `${COLORS[blColor(c.name)]?.[0] || c.name} ${Math.round(c.score * 100)} %`).join(', ') : '';
+// přeřazení: dílky ze sbírky dostanou malou přednost (původní shoda se ukazuje dál)
+function rerank(items) {
+  const scored = items.map(it => {
+    const m = catalogMatches(it.id), owned = m.some(p => qtyOf(p) > 0);
+    return { it, m, owned, rank: it.score + (m.length ? 0.04 : 0) + (owned ? 0.08 : 0) };
+  });
+  return scored.sort((a, b) => b.rank - a.rank);
+}
 async function photoForLog(file, max = 1280) {
   try {
-    const img = await createImageBitmap(file), k = Math.min(1, max / Math.max(img.width, img.height));
+    const img = await createImageBitmap(file, { imageOrientation: 'from-image' }), k = Math.min(1, max / Math.max(img.width, img.height));
     const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
     return { dataUrl: c.toDataURL('image/jpeg', 0.82), width: img.width, height: img.height };
@@ -1023,34 +1065,43 @@ async function recognizeMode(file) {
   if (!navigator.onLine) { $('#camStatus').textContent = 'Rozpoznávání potřebuje internet – jsi offline.'; return; }
   if (camMode === 'many') return recognizeMany(file);
   if (camMode === 'bin') return recognizeBin(file);
-  $('#camPrev').src = URL.createObjectURL(file); $('#camPrev').style.display = '';
-  $('#camRes').hidden = true; $('#camStatus').textContent = 'Rozpoznávám…';
+  const extra = file.__extraView;
+  if (!extra) camViews = [];
+  camViews.push(await shrink(file));
+  if (!extra) { $('#camPrev').src = URL.createObjectURL(file); $('#camPrev').style.display = ''; }
+  $('#camRes').hidden = true; $('#camMore').hidden = true;
+  $('#camStatus').textContent = camViews.length > 1 ? `Rozpoznávám ze ${camViews.length} pohledů…` : 'Rozpoznávám…';
   try {
-    camResults = await predict(await shrink(file));
-    if (!camResults.length) { $('#camStatus').textContent = 'Nepodařilo se rozpoznat. Zkus jinou fotku (víc světla, jednobarevné pozadí).'; return; }
-    $('#camStatus').textContent = 'Nejpravděpodobnější výsledky – vyber správný:';
-    $('#camRes').innerHTML = camResults.slice(0, 6).map((it, i) => {
-      const m = catalogMatches(it.id), have = m.reduce((s, p) => s + qtyOf(p), 0);
+    const items = await predict(camViews);
+    camColors = items.colors;
+    camResults = rerank(items).slice(0, 6);
+    if (!camResults.length) { $('#camStatus').textContent = 'Nepodařilo se rozpoznat. Zkus jinou fotku (víc světla, jednobarevné pozadí, dílek zblízka).'; $('#camMore').hidden = false; return; }
+    const best = camResults[0];
+    $('#camStatus').innerHTML = (best.it.score < 0.6 ? 'Nejisté – zkus přidat pohled z jiné strany. ' : 'Nejpravděpodobnější výsledky – vyber správný. ')
+      + (camColors.length ? `Barva: <b>${esc(colorText(camColors))}</b>` : '')
+      + (camViews.length > 1 ? ` · z ${camViews.length} pohledů` : '');
+    $('#camRes').innerHTML = camResults.map(({ it, m }, i) => {
+      const p = pickColorPart(m, camColors), have = m.reduce((s, x) => s + qtyOf(x), 0);
       return `<div class="li" style="cursor:default">
         <span class="im"><img src="${esc(it.img_url)}" alt=""></span>
-        <span class="tx"><b>${esc(it.name)}</b><span class="score">#${esc(it.id)} · shoda ${Math.round(it.score * 100)} %${m.length ? `<span class="tag">mám ${have} ks</span>` : ''}</span>${whereHtml(m)}</span>
+        <span class="tx"><b>${esc(it.name)}</b><span class="score">#${esc(it.id)} · shoda ${Math.round(it.score * 100)} %${m.length ? `<span class="tag">mám ${have} ks</span>` : ''}${p ? ` · ${esc(COLORS[p.color]?.[0] || '')}` : ''}</span>${whereHtml(p ? [p] : m)}</span>
         <span class="row"><button class="btn" data-i="${i}" data-a="open">Otevřít</button><button class="btn" data-i="${i}" data-a="plus"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>1</button></span></div>`;
     }).join('');
-    $('#camRes').hidden = false;
+    $('#camRes').hidden = false; $('#camMore').hidden = camViews.length >= 4;
   } catch (err) {
     $('#camStatus').textContent = 'Rozpoznání selhalo (' + err.message + '). Jsi připojený k internetu?';
   }
 }
-function partForResult(it) {
+function partForResult(it, colors = []) {
   const m = catalogMatches(it.id);
-  if (m.length) return m.find(p => qtyOf(p) > 0) || m[0];
+  if (m.length) return pickColorPart(m, colors);
   const c = { id: 'bl-' + it.id, bl: it.id, en: it.name, name: null, imgUrl: it.img_url, cat: 'ostatni' };
   custom[c.id] = c; addCustom(c); byId.set(c.id, getPart(c.id)); saveLocal(); queue('custom', c.id, c);
   return getPart(c.id);
 }
 $('#camRes').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
-  const p = partForResult(camResults[+b.dataset.i]);
+  const p = partForResult(camResults[+b.dataset.i].it, camColors);
   if (b.dataset.a === 'plus') { setRec(p, 'qty', qtyOf(p) + 1); b.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${qtyOf(p)}×`; return; }
   openPart(p);
 });
@@ -1150,7 +1201,7 @@ let multi = [];
 async function recognizeMany(file) {
   resetCam();
   $('#camStatus').textContent = 'Hledám dílky na fotce…';
-  const bmp = await createImageBitmap(file);
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
   const boxes = detectObjects(bmp);
   drawOverlay(bmp, boxes);
   if (!boxes.length) { $('#camStatus').textContent = 'Na fotce jsem nenašel žádné dílky. Zkus světlý jednobarevný podklad a víc světla.'; return; }
@@ -1163,9 +1214,9 @@ async function recognizeMany(file) {
   const worker = async () => {
     while (next < multi.length) {
       const m = multi[next++];
-      try { m.items = (await predict(m.blob)).slice(0, 5); } catch { m.items = []; }
+      try { const r = await predict(m.blob); m.colors = r.colors; m.items = rerank(r).slice(0, 5).map(x => x.it); } catch { m.items = []; }
       if (!m.items.length) m.inc = false;
-      else { m.inc = m.items[0].score >= 0.4; m.part = defaultPartId(m.items[0]); }
+      else { m.inc = m.items[0].score >= 0.4; m.part = defaultPartId(m.items[0], m.colors); }
       done++; status(); renderMultiRow(multi.indexOf(m));
     }
   };
@@ -1174,7 +1225,7 @@ async function recognizeMany(file) {
 // „kam s tím“ pro rozpoznaný dílek
 const whereHtml = matches => { const p = matches.find(x => qtyOf(x) > 0) || matches[0]; return p ? `<span class="where">Patří do: ${esc(suggestLoc(p).loc.replace(SEP, ' › '))}</span>` : ''; };
 // výchozí barva: ta, kterou už mám, jinak první z katalogu
-const defaultPartId = it => { const m = catalogMatches(it.id); return (m.find(p => qtyOf(p) > 0) || m[0])?.id || ''; };
+const defaultPartId = (it, colors) => pickColorPart(catalogMatches(it.id), colors)?.id || '';
 function multiRowHtml(m, i) {
   const it = m.items?.[m.choice];
   const head = `<span class="num">${i + 1}</span>`;
@@ -1205,7 +1256,7 @@ $('#multiList').addEventListener('change', e => {
   const row = e.target.closest('[data-k]'); if (!row) return;
   const m = multi[+row.dataset.k], f = e.target.dataset.f;
   if (f === 'inc') m.inc = e.target.checked;
-  if (f === 'choice') { m.choice = +e.target.value; m.part = defaultPartId(m.items[m.choice]); }
+  if (f === 'choice') { m.choice = +e.target.value; m.part = defaultPartId(m.items[m.choice], m.colors); }
   if (f === 'part') m.part = e.target.value;
   renderMultiRow(+row.dataset.k);
 });
@@ -1213,7 +1264,7 @@ $('#multiAdd').onclick = () => {
   const box = joinLoc($('#multiCase').value.trim(), $('#multiComp').value.trim()), counts = new Map();
   for (const m of multi) {
     if (!m.inc || !m.items?.length) continue;
-    const p = m.part ? getPart(m.part) : partForResult(m.items[m.choice]);
+    const p = m.part ? getPart(m.part) : partForResult(m.items[m.choice], m.colors);
     counts.set(p, (counts.get(p) || 0) + 1);
   }
   for (const [p, n] of counts) {
@@ -1241,7 +1292,7 @@ function tiles(bmp) {
 }
 async function recognizeBin(file) {
   resetCam();
-  const bmp = await createImageBitmap(file);
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
   drawOverlay(bmp, []);
   const jobs = [{ x: 0, y: 0, w: bmp.width, h: bmp.height, weight: 2 }, ...tiles(bmp).map(t => ({ ...t, weight: 1 }))];
   let done = 0, next = 0;
@@ -1351,6 +1402,34 @@ $('#fbSend').onclick = async () => {
   }
 };
 
+// ---------- nákupy: BrickLink Wanted List (XML) a CSV z dílků pod minimem ----------
+// barvy LDraw → BrickLink (pro import do BrickLinku)
+const LD_TO_BL = { 0: 11, 1: 7, 2: 6, 3: 39, 4: 5, 5: 47, 7: 9, 8: 10, 10: 36, 14: 3, 15: 1, 19: 2, 25: 4, 26: 71, 27: 34, 28: 69,
+  29: 104, 30: 157, 31: 154, 33: 14, 34: 20, 35: 108, 36: 17, 37: 50, 40: 13, 42: 16, 43: 15, 46: 19, 47: 12, 52: 51, 57: 98,
+  70: 88, 71: 86, 72: 85, 73: 42, 80: 67, 84: 150, 85: 89, 92: 28, 179: 95, 191: 110, 212: 105, 226: 103, 272: 63, 288: 80,
+  297: 115, 308: 120, 320: 59, 321: 153, 322: 156, 323: 152, 326: 158, 330: 155, 353: 220, 378: 48 };
+const blId = p => p.bl || (p.part || '').replace(/[a-z]$/, '');
+function shoppingList() { return PARTS.filter(isLow).map(p => ({ p, need: missing(p) })); }
+function renderShopping() {
+  const list = shoppingList();
+  $('#shopInfo').textContent = list.length ? `Pod minimem je ${list.length} druhů, celkem chybí ${list.reduce((s, x) => s + x.need, 0)} ks.`
+    : 'Nic nechybí. Minimum nastavíš v detailu dílku (pole „Minimum“).';
+  $('#shopXml').disabled = $('#shopCsv').disabled = $('#shopShow').disabled = !list.length;
+}
+$('#shopShow').onclick = () => { state.src = 'low'; state.cat = ''; closeAll(); render(); };
+$('#shopXml').onclick = () => {
+  const x = s => String(s).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
+  const xml = '<INVENTORY>\n' + shoppingList().map(({ p, need }) =>
+    `  <ITEM><ITEMTYPE>P</ITEMTYPE><ITEMID>${x(blId(p))}</ITEMID>${LD_TO_BL[p.color] != null ? `<COLOR>${LD_TO_BL[p.color]}</COLOR>` : ''}<MINQTY>${need}</MINQTY></ITEM>`).join('\n') + '\n</INVENTORY>\n';
+  downloadBlob(new Blob([xml], { type: 'application/xml' }), `bricklink-wanted-${new Date().toISOString().slice(0, 10)}.xml`);
+};
+$('#shopCsv').onclick = () => {
+  const q = s => `"${String(s ?? '').replace(/"/g, '""')}"`;
+  const csv = ['Díl;Název;Barva;Mám;Minimum;Chybí;Krabice'].concat(shoppingList().map(({ p, need }) =>
+    [blId(p), p.title, COLORS[p.color]?.[0] || p.color, qtyOf(p), rec(p).min, need, (rec(p).loc || '').replace(SEP, ' › ')].map(q).join(';'))).join('\r\n');
+  downloadBlob(new Blob(['\ufeff' + csv], { type: 'text/csv' }), `nakup-${new Date().toISOString().slice(0, 10)}.csv`);
+};
+
 // ---------- data: export / import ----------
 // ---------- aplikace do telefonu a offline režim ----------
 const MODELS_CACHE = 'ldraw-v1';
@@ -1455,7 +1534,7 @@ async function connectFromLink(b64) {
 }
 function openMore() {
   $('#logoutRow').hidden = !PW_HASH;
-  refreshPwaInfo(); drawPhoneQr(); refreshGhBox();
+  refreshPwaInfo(); drawPhoneQr(); refreshGhBox(); renderShopping();
   $('#syncInfo').textContent = ghOn() ? 'Evidence je sdílená přes GitHub. Export se hodí jako záloha.'
     : online ? 'Evidence se sdílí přes místní server (server.py).'
     : 'Evidence je jen v tomto prohlížeči. Pro sdílení připoj GitHub výše, nebo přenes export.';
