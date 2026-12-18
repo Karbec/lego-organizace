@@ -70,6 +70,7 @@
 </header>
 
 <main>
+  <section class="guide" id="guideCard" hidden></section>
   <div id="grid"></div>
   <button class="btn" id="more">Zobrazit další</button>
 </main>
@@ -256,6 +257,7 @@
       <input type="file" id="impf" accept=".json,application/json" hidden>
     </div>
     <div class="muted">Export je záloha i způsob, jak přenést evidenci mezi telefonem a počítačem.</div>
+    <div class="row"><button class="btn" data-act="guide"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Průvodce postupem</button></div>
     <div class="row"><button class="btn" data-act="feedback"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Odeslat zpětnou vazbu</button></div>
     <div class="row" id="logoutRow" hidden><button class="btn" id="logoutBtn"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Odhlásit</button></div>
     <h3>Otevřít v telefonu</h3>
@@ -269,6 +271,15 @@
       <button class="btn" id="offlineClear" hidden><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Smazat offline data</button>
     </div>
     <progress id="offlineProg" max="1" value="0" hidden></progress>
+    <button class="btn icon close" data-close><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- průvodce postupem -->
+<div class="modal" id="guideDlg" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2>Průvodce: jak daleko jsi</h2>
+    <div id="guideBody"></div>
     <button class="btn icon close" data-close><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
 </div>

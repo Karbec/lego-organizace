@@ -130,6 +130,7 @@ function applyTo(data, entries) {
 function adopt(data) {
   store = data.items; custom = data.custom;
   if (data.meta?.owned) meta.owned = data.meta.owned;
+  if (data.meta?.guide) meta.guide = data.meta.guide;
   applyTo({ items: store, custom, meta }, [...pending.values()]); // neodeslané změny zůstanou vidět
   saveLocal(); Object.values(custom).forEach(addCustom); byIdRefresh();
   if (!$('.modal.open')) render();
@@ -212,6 +213,7 @@ async function sync() {
       if (first && !Object.keys(d.items).length && !Object.keys(d.custom).length && (Object.keys(store).length || Object.keys(custom).length)) { saveAll(); return; }
       store = d.items; custom = d.custom;
       if (d.meta?.owned) meta.owned = d.meta.owned;
+      if (d.meta?.guide) meta.guide = d.meta.guide;
       saveLocal(); Object.values(custom).forEach(addCustom);
       if (!$('.modal.open')) render();
     }
@@ -304,6 +306,7 @@ function renderFilters() {
     .map(([k, n]) => `<option value="${k}" ${k === state.cat ? 'selected' : ''}>${n} (${counts[k]})</option>`).join('');
 }
 function render() {
+  renderGuide();
   const list = filtered(), shown = list.slice(0, state.limit);
   $('#grid').innerHTML = shown.length ? shown.map(p => {
     const q = qtyOf(p), r = rec(p);
@@ -335,7 +338,7 @@ document.addEventListener('click', e => {
   ({ home: () => { closeAll(); scrollTo({ top:0, behavior:'smooth' }); $('#q').focus(); },
      boxes: () => { closeAll(); openBoxes(); }, sets: () => { closeAll(); openSets(); },
      cam: () => { closeAll(); openCam(); }, more: () => { closeAll(); openMore(); },
-     feedback: () => openFeedback() })[b.dataset.act]?.();
+     feedback: () => openFeedback(), guide: () => { closeAll(); openGuide(); } })[b.dataset.act]?.();
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { const m = $$('.modal.open').pop(); if (m) closeModal(m); }
@@ -537,7 +540,68 @@ $('#dLabel').onclick = () => openLabel({ kind:'part', p: cur });
 $('#dBox').onclick = () => { const l = rec(cur).loc; closeModal($('#partDlg')); openBox(l); };
 
 // ---------- moje sady ----------
+// ---------- průvodce postupem: co je hotové a co dál ----------
+meta.guide ??= {};
+const guideMark = (k, v = true) => { if (meta.guide[k] === v) return; meta.guide[k] = v; saveLocal(); queue('meta', 'guide', meta.guide); };
+function guideSteps() {
+  const owned = PARTS.filter(p => qtyOf(p) > 0), placed = owned.filter(p => rec(p).loc);
+  const comps = boxNames().map(([l]) => l), labeled = comps.filter(l => meta.guide['lbl:' + l]);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  return [
+    { id: 'sets', title: 'Zkontroluj svoje sady', text: 'Kolik kusů které sady máš (EV3, FLL). Z toho se spočítají počty dílků.',
+      done: !!meta.guide.sets, act: 'sets', btn: 'Sady' },
+    { id: 'share', title: 'Sdílená evidence', text: 'Připoj soukromý GitHub repozitář (nebo doma server.py), ať telefon i počítač vidí totéž.',
+      done: ghOn() || online, act: 'more', btn: 'Připojit' },
+    { id: 'install', title: 'Aplikace v telefonu', text: 'Přidej si stránku na plochu telefonu – pak jde i offline.',
+      done: !!(standalone || meta.guide.installed), act: 'more', btn: 'Jak na to' },
+    { id: 'boxes', title: 'Založ krabice a přihrádky', text: 'Vyfoť obsah přihrádky v okně Rozpoznat, nebo použij Návrh třídění.',
+      done: comps.length > 0, act: 'cam', btn: 'Vyfotit' },
+    { id: 'sort', title: 'Roztřiď dílky', text: `Místo má ${placed.length} z ${owned.length} druhů dílků, které máš.`,
+      done: owned.length > 0 && placed.length === owned.length, progress: pct(placed.length, owned.length), act: 'scheme', btn: 'Návrh třídění' },
+    { id: 'labels', title: 'Vytiskni štítky', text: comps.length ? `Štítek má ${labeled.length} z ${comps.length} přihrádek.` : 'Až budou přihrádky.',
+      done: comps.length > 0 && labeled.length === comps.length, progress: pct(labeled.length, comps.length), act: 'boxes', btn: 'Štítky' },
+  ];
+}
+function guideTotal(steps) { return Math.round(steps.reduce((s, st) => s + (st.done ? 100 : st.progress || 0), 0) / steps.length); }
+function renderGuide() {
+  const steps = guideSteps(), total = guideTotal(steps), next = steps.find(s => !s.done), el = $('#guideCard');
+  if (meta.guide.hidden || !next) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<div class="gh" data-act="guide"><b>Průvodce: hotovo ${total} %</b><span class="muted">${steps.filter(s => s.done).length}/${steps.length} kroků</span></div>
+    <div class="bar"><i style="width:${total}%"></i></div>
+    <div class="next"><span>Další krok: <b>${esc(next.title)}</b></span><button class="btn" data-guide-go="${next.id}">${esc(next.btn)}</button>
+      <button class="btn" data-guide-hide title="Skrýt průvodce (vrátíš ho v ⋯)">Skrýt</button></div>`;
+}
+function openGuide() {
+  const steps = guideSteps(), total = guideTotal(steps);
+  $('#guideBody').innerHTML = `<div><b>Hotovo ${total} %</b><div class="bar"><i style="width:${total}%"></i></div></div>
+    <div>${steps.map((st, i) => `<div class="step ${st.done ? 'done' : ''}">
+      <span class="dot">${st.done ? ICON('check').replace('class="ic"', 'class="ic sm" style="margin:0"') : i + 1}</span>
+      <span class="tx"><b>${esc(st.title)}</b><span class="muted">${esc(st.text)}</span>
+        ${st.progress != null && !st.done ? `<div class="bar"><i style="width:${st.progress}%"></i></div>` : ''}</span>
+      ${st.done ? '' : `<button class="btn" data-guide-go="${st.id}">${esc(st.btn)}</button>`}</div>`).join('')}</div>
+    <div class="row">${meta.guide.hidden ? '<button class="btn" data-guide-show>Ukazovat na hlavní stránce</button>' : ''}
+      ${!steps.find(s => s.id === 'install').done ? '<button class="btn" data-guide-installed>Aplikaci už mám v telefonu</button>' : ''}</div>`;
+  openModal($('#guideDlg'));
+}
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-guide-go]');
+  if (go) {
+    e.stopPropagation();
+    const st = guideSteps().find(s => s.id === go.dataset.guideGo);
+    closeAll();
+    if (st.act === 'scheme') { openBoxes(); openScheme(); }
+    else ({ sets: openSets, more: openMore, cam: openCam, boxes: openBoxes })[st.act]();
+    return;
+  }
+  if (e.target.closest('[data-guide-hide]')) { e.stopPropagation(); guideMark('hidden'); renderGuide(); }
+  if (e.target.closest('[data-guide-show]')) { guideMark('hidden', false); renderGuide(); openGuide(); }
+  if (e.target.closest('[data-guide-installed]')) { guideMark('installed'); openGuide(); }
+}, true);
+
 function openSets() {
+  guideMark('sets');
   const row = s => {
     const n = PARTS.reduce((a, p) => a + (p.sets[s.id] || 0), 0);
     return `<div class="setrow"><div class="tx"><b>${esc(s.name)}</b><span class="muted">${s.id}${s.fll ? ' · sezóna ' + s.season : ' · ' + (s.year || '')} · ${n} dílků ·
@@ -823,13 +887,16 @@ function downloadBlob(blob, name) {
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-$('#lblDown').onclick = async () => downloadBlob(await canvasBlob($('#lblCanvas')), lblFile(lblTarget));
+const markLabel = t => { if (t.kind === 'box') guideMark('lbl:' + t.name); else if (t.kind === 'case') boxNames().forEach(([l]) => splitLoc(l)[0] === t.name && guideMark('lbl:' + l)); };
+$('#lblDown').onclick = async () => { markLabel(lblTarget); downloadBlob(await canvasBlob($('#lblCanvas')), lblFile(lblTarget)); };
 $('#lblShare').onclick = async () => {
+  markLabel(lblTarget);
   const file = new File([await canvasBlob($('#lblCanvas'))], lblFile(lblTarget), { type:'image/png' });
   if (navigator.canShare?.({ files:[file] })) navigator.share({ files:[file] }).catch(() => {});
   else { alert('Sdílení tu není dostupné (funguje na telefonu přes HTTPS, např. na GitHub Pages). Stahuji PNG.'); downloadBlob(file, file.name); }
 };
 $('#lblPrint').onclick = () => {
+  markLabel(lblTarget);
   const rot = $('#lblRot').checked, w = window.open('', '_blank'); if (!w) return alert('Povol vyskakovací okna pro tisk.');
   const [mw, mh] = rot ? [20, 30] : [30, 20];
   w.document.write(`<!doctype html><title>Štítek</title><style>@page{size:${mw}mm ${mh}mm;margin:0}body{margin:0}
@@ -840,6 +907,7 @@ $('#lblPrint').onclick = () => {
 async function downloadAllBoxLabels() {
   for (const [n] of boxNames()) {
     const t = { kind:'box', name:n };
+    markLabel(t);
     downloadBlob(await canvasBlob(drawLabel(labelSpec(t, lblMode()), $('#lblRot').checked)), lblFile(t));
     await new Promise(r => setTimeout(r, 300));
   }
