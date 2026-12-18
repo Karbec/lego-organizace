@@ -1307,19 +1307,60 @@ function cropBlob(bmp, b, max = 640) {
   }
   return new Promise(res => c.toBlob(bl => res({ blob: bl, url: c.toDataURL('image/jpeg', 0.7) }), 'image/jpeg', 0.9));
 }
-function drawOverlay(bmp, boxes) {
+// jistota → barva a slovo (zelená jistý, oranžová spíš ano, červená nejistý)
+const confLevel = sc => sc == null ? { col: '#8a8f98', word: '…' } : sc >= 0.8 ? { col: '#16a34a', word: 'jistý' }
+  : sc >= 0.6 ? { col: '#ea8a00', word: 'spíš ano' } : { col: '#d01012', word: 'nejistý' };
+let overlayCtx = null; // { bmp, boxes } pro překreslení po rozpoznání
+function drawOverlay(bmp, boxes, results = []) {
+  overlayCtx = { bmp, boxes };
   const k = Math.min(1, 900 / Math.max(bmp.width, bmp.height)), c = $('#camOverlay');
   c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
   const ctx = c.getContext('2d'); ctx.drawImage(bmp, 0, 0, c.width, c.height);
-  const lw = Math.max(2, c.width / 250);
+  const lw = Math.max(2, c.width / 250), fs = Math.max(12, c.width / 45);
   boxes.forEach((b, i) => {
-    ctx.strokeStyle = '#d01012'; ctx.lineWidth = lw; ctx.strokeRect(b.x * k, b.y * k, b.w * k, b.h * k);
-    const r = lw * 6; ctx.fillStyle = '#d01012';
-    ctx.beginPath(); ctx.arc(b.x * k + r, b.y * k + r, r, 0, 7); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = `bold ${r * 1.2}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(i + 1, b.x * k + r, b.y * k + r + 1);
+    const res = results[i], sc = res?.items?.[res.choice ?? 0]?.score ?? (res?.items && !res.items.length ? 0 : null);
+    const { col } = confLevel(sc);
+    ctx.strokeStyle = col; ctx.lineWidth = res && !res.inc ? lw * 0.6 : lw;
+    ctx.setLineDash(res && !res.inc ? [lw * 3, lw * 2] : []);
+    ctx.strokeRect(b.x * k, b.y * k, b.w * k, b.h * k);
+    ctx.setLineDash([]);
+    // štítek: číslo a jistota
+    const label = `${i + 1}${sc != null ? '  ' + Math.round(sc * 100) + ' %' : ''}`;
+    ctx.font = `bold ${fs}px system-ui, sans-serif`;
+    const tw = ctx.measureText(label).width + fs * 0.8, th = fs * 1.4;
+    const lx = Math.min(b.x * k, c.width - tw), ly = b.y * k > th ? b.y * k - th : b.y * k;
+    ctx.fillStyle = col; ctx.fillRect(lx, ly, tw, th);
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, lx + fs * 0.4, ly + th / 2 + 1);
   });
   c.hidden = false;
+}
+const redrawOverlay = () => overlayCtx && drawOverlay(overlayCtx.bmp, overlayCtx.boxes, multi);
+// klepnutí na obdélník → skok na řádek v seznamu
+$('#camOverlay').addEventListener('click', e => {
+  if (!overlayCtx) return;
+  const c = $('#camOverlay'), r = c.getBoundingClientRect(), k = Math.min(1, 900 / Math.max(overlayCtx.bmp.width, overlayCtx.bmp.height));
+  const x = (e.clientX - r.left) * c.width / r.width / k, y = (e.clientY - r.top) * c.height / r.height / k;
+  const hits = overlayCtx.boxes.map((b, i) => ({ i, a: b.w * b.h, in: x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h })).filter(h => h.in);
+  if (!hits.length) return;
+  const row = $(`#multiList [data-k="${hits.sort((a, b) => a.a - b.a)[0].i}"]`);
+  row?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  row?.animate([{ background: 'var(--chip)' }, { background: 'transparent' }], { duration: 1200 });
+});
+// proč může být výsledek nejistý a co s tím
+function improveTip(m, i) {
+  const b = overlayCtx?.boxes[i], bmp = overlayCtx?.bmp, sc = m.items?.[m.choice]?.score ?? 0;
+  if (!b || sc >= 0.8) return '';
+  const tips = [];
+  const edge = Math.min(b.x, b.y, bmp.width - b.x - b.w, bmp.height - b.y - b.h) < Math.max(bmp.width, bmp.height) * 0.01;
+  const small = Math.max(b.w, b.h) < Math.max(bmp.width, bmp.height) * 0.08;
+  const overlap = overlayCtx.boxes.some((o, j) => j !== i && Math.min(b.x + b.w, o.x + o.w) - Math.max(b.x, o.x) > b.w * 0.25 && Math.min(b.y + b.h, o.y + o.h) - Math.max(b.y, o.y) > b.h * 0.25);
+  if (edge) tips.push('je u okraje fotky – posuň ho doprostřed');
+  if (small) tips.push('je na fotce malý – foť blíž');
+  if (overlap && sc < 0.7) tips.push('leží u jiného dílku – odděl je');
+  if (m.items?.length > 1 && m.items[1].score > sc - 0.08) tips.push(`váhá mezi „${m.items[0].name}“ a „${m.items[1].name}“ – vyber ze seznamu`);
+  if (!tips.length) tips.push('vyfoť ho samostatně nebo z jiné strany');
+  return tips.join('; ');
 }
 let multi = [];
 async function recognizeMany(file) {
@@ -1341,10 +1382,13 @@ async function recognizeMany(file) {
       try { const r = await predict(m.blob); m.colors = r.colors; m.items = rerank(r).slice(0, 5).map(x => x.it); } catch { m.items = []; }
       if (!m.items.length) m.inc = false;
       else { m.inc = m.items[0].score >= 0.6; m.part = defaultPartId(m.items[0], m.colors); } // nejisté výsledky nezaškrtávat
-      done++; status(); renderMultiRow(multi.indexOf(m));
+      done++; status(); renderMultiRow(multi.indexOf(m)); redrawOverlay();
     }
   };
   await Promise.all([worker(), worker(), worker()]);
+  const sure = multi.filter(m => (m.items?.[0]?.score ?? 0) >= 0.8).length, unsure = multi.filter(m => (m.items?.[0]?.score ?? 0) < 0.6).length;
+  $('#camStatus').innerHTML = `Nalezeno ${multi.length} dílků: <b style="color:#16a34a">${sure} jistých</b>, ${multi.length - sure - unsure} spíš ano, <b style="color:var(--accent)">${unsure} nejistých</b>.`
+    + (unsure ? ' U nejistých je rada, jak to zlepšit, a tlačítko Přefotit. Klepnutím na obdélník skočíš na dílek.' : ' Zkontroluj výsledky a odškrtni, co nesedí.');
 }
 // „kam s tím“ pro rozpoznaný dílek
 const whereHtml = matches => { const p = matches.find(x => qtyOf(x) > 0) || matches[0]; return p ? `<span class="where">Patří do: ${esc(suggestLoc(p).loc.replace(SEP, ' › '))}</span>` : ''; };
@@ -1354,11 +1398,14 @@ function multiRowHtml(m, i) {
   const it = m.items?.[m.choice];
   const head = `<span class="num">${i + 1}</span>`;
   if (!m.items) return `<span class="im"><img src="${m.url}" alt=""></span><span class="tx"><b>${head}Rozpoznávám…</b></span>`;
-  if (!it) return `<span class="im"><img src="${m.url}" alt=""></span><span class="tx"><b>${head}Nerozpoznáno</b><span class="muted">Zkus tento dílek vyfotit samostatně.</span></span>`;
+  if (!it) return `<span class="im"><img src="${m.url}" alt=""></span><span class="tx"><b>${head}Nerozpoznáno</b><span class="tip">Jak zlepšit: ${esc(improveTip({ items: [{ score: 0 }], choice: 0 }, i))}</span>
+    <label class="btn retake">${ICON('camera')}Přefotit jen tento dílek<input type="file" accept="image/*" capture="environment" hidden data-retake="${i}"></label></span>`;
   const matches = catalogMatches(it.id);
   return `<span class="im"><img src="${m.url}" alt=""></span>
     <span class="tx"><b>${head}${esc(it.name)}</b>
-      <span class="score">#${esc(it.id)} · shoda ${Math.round(it.score * 100)} %</span>
+      <span class="score">#${esc(it.id)} · <b style="color:${confLevel(it.score).col}">${Math.round(it.score * 100)} % ${confLevel(it.score).word}</b>${m.retaken ? ' · přefoceno' : ''}</span>
+      ${improveTip(m, i) ? `<span class="tip">Jak zlepšit: ${esc(improveTip(m, i))}</span>` : ''}
+      ${it.score < 0.8 ? `<label class="btn retake">${ICON('camera')}Přefotit jen tento dílek<input type="file" accept="image/*" capture="environment" hidden data-retake="${i}"></label>` : ''}
       ${m.part ? `<span class="where">Patří do: ${esc(suggestLoc(getPart(m.part)).loc.replace(SEP, ' › '))}</span>` : ''}
       ${m.items.length > 1 ? `<select data-f="choice" aria-label="Jiný dílek">${m.items.map((x, j) => `<option value="${j}" ${j === m.choice ? 'selected' : ''}>${esc(x.name)} (${Math.round(x.score * 100)} %)</option>`).join('')}</select>` : ''}
       <select data-f="part" aria-label="Barva">${matches.length
@@ -1376,13 +1423,24 @@ function renderMultiRow(i) {
   row.innerHTML = multiRowHtml(multi[i], i); row.classList.toggle('off', !multi[i].inc); updateMultiBtn();
 }
 const updateMultiBtn = () => { $('#multiAdd span').textContent = `Přidat do evidence (${multi.filter(m => m.inc && m.items?.length).length} ks)`; };
-$('#multiList').addEventListener('change', e => {
+$('#multiList').addEventListener('change', async e => {
+  if (e.target.dataset.retake != null) {
+    const i = +e.target.dataset.retake, f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const m = multi[i]; m.items = null; renderMultiRow(i);
+    try {
+      const r = await predict(await shrink(f));
+      m.colors = r.colors; m.items = rerank(r).slice(0, 5).map(x => x.it); m.choice = 0; m.retaken = true;
+      m.url = URL.createObjectURL(f);
+      if (m.items.length) { m.inc = m.items[0].score >= 0.6; m.part = defaultPartId(m.items[0], m.colors); } else m.inc = false;
+    } catch { m.items = []; }
+    renderMultiRow(i); redrawOverlay(); return;
+  }
   const row = e.target.closest('[data-k]'); if (!row) return;
   const m = multi[+row.dataset.k], f = e.target.dataset.f;
   if (f === 'inc') m.inc = e.target.checked;
   if (f === 'choice') { m.choice = +e.target.value; m.part = defaultPartId(m.items[m.choice], m.colors); }
   if (f === 'part') m.part = e.target.value;
-  renderMultiRow(+row.dataset.k);
+  renderMultiRow(+row.dataset.k); redrawOverlay();
 });
 $('#multiAdd').onclick = () => {
   const box = joinLoc($('#multiCase').value.trim(), $('#multiComp').value.trim()), counts = new Map();

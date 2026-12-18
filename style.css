@@ -188,6 +188,9 @@ dt{color:var(--muted)}dd{margin:0}
 .mrow select{width:100%;min-height:36px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px 6px;font-size:13px}
 .mrow input[type=checkbox]{width:22px;height:22px;margin-top:20px;flex:none}
 .mrow.off{opacity:.45}
+.mrow .tip{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.mrow .retake{min-height:34px;padding:4px 10px;margin-top:6px;font-size:13px}
+#camOverlay{cursor:pointer}
 .mrow .num{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;text-align:center;line-height:20px;margin-right:6px}
 .multiFoot{display:flex;flex-direction:column;gap:10px;margin-top:12px;position:sticky;bottom:calc(-16px - var(--safe-b));background:var(--panel);padding:10px 0 calc(10px + var(--safe-b))}
 progress{width:100%;height:10px}
