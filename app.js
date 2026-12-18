@@ -979,7 +979,11 @@ const catalogMatches = id => {
   const ids = new Set([id, BL_ALIAS[id], id.replace(/[a-z]$/, '')].filter(Boolean));
   return PARTS.filter(p => ids.has(p.bl) || ids.has(p.part) || (p.part && ids.has(p.part.replace(/[a-z]$/, ''))));
 };
-$$('[data-cam]').forEach(inp => inp.onchange = () => { const f = inp.files[0]; inp.value = ''; if (f) recognize(f); });
+$$('[data-cam]').forEach(inp => inp.onchange = () => {
+  const files = Array.from(inp.files || []); inp.value = '';
+  if (files.length > 1) return recognizeFiles(files);
+  if (files[0]) recognize(files[0]);
+});
 $('#camMoreInput').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) { f.__extraView = true; recognize(f); } };
 // deník posledních rozpoznávání (pro zpětnou vazbu)
 const recogLog = [];
@@ -1389,6 +1393,41 @@ async function recognizeMany(file) {
   const sure = multi.filter(m => (m.items?.[0]?.score ?? 0) >= 0.8).length, unsure = multi.filter(m => (m.items?.[0]?.score ?? 0) < 0.6).length;
   $('#camStatus').innerHTML = `Nalezeno ${multi.length} dílků: <b style="color:#16a34a">${sure} jistých</b>, ${multi.length - sure - unsure} spíš ano, <b style="color:var(--accent)">${unsure} nejistých</b>.`
     + (unsure ? ' U nejistých je rada, jak to zlepšit, a tlačítko Přefotit. Klepnutím na obdélník skočíš na dílek.' : ' Zkontroluj výsledky a odškrtni, co nesedí.');
+}
+// víc fotek najednou (z galerie): každá se zpracuje podle režimu, výsledky jsou v jednom seznamu
+async function recognizeFiles(files) {
+  if (!navigator.onLine) { $('#camStatus').textContent = 'Rozpoznávání potřebuje internet – jsi offline.'; return; }
+  resetCam();
+  overlayCtx = null; multi = [];
+  $('#multiRes').hidden = false; $('#multiAdd').disabled = true;
+  $('#camPrev').style.display = 'none';
+  const many = camMode === 'many';
+  for (let fi = 0; fi < files.length; fi++) {
+    $('#camStatus').textContent = `Připravuji fotku ${fi + 1} z ${files.length}…`;
+    try {
+      const bmp = await createImageBitmap(files[fi], { imageOrientation: 'from-image' });
+      const parts = many ? detectObjects(bmp) : [{ x: 0, y: 0, w: bmp.width, h: bmp.height }];
+      for (const b of parts) multi.push({ ...(await cropBlob(bmp, b)), items: null, choice: 0, part: null, inc: true, photo: fi + 1 });
+    } catch (e) { console.warn('Fotka ' + (fi + 1), e); }
+  }
+  if (!multi.length) { $('#camStatus').textContent = 'Na vybraných fotkách jsem nenašel žádné dílky.'; return; }
+  renderMulti();
+  let done = 0, next = 0;
+  const status = () => $('#camStatus').textContent = `Rozpoznávám ${done}/${multi.length} dílků z ${files.length} fotek…`;
+  status();
+  const worker = async () => {
+    while (next < multi.length) {
+      const m = multi[next++];
+      try { const r = await predict(m.blob); m.colors = r.colors; m.items = rerank(r).slice(0, 5).map(x => x.it); } catch { m.items = []; }
+      if (!m.items.length) m.inc = false;
+      else { m.inc = m.items[0].score >= 0.6; m.part = defaultPartId(m.items[0], m.colors); }
+      done++; status(); renderMultiRow(multi.indexOf(m));
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  const sure = multi.filter(m => (m.items?.[0]?.score ?? 0) >= 0.8).length, unsure = multi.filter(m => (m.items?.[0]?.score ?? 0) < 0.6).length;
+  $('#camStatus').innerHTML = `Z ${files.length} fotek je ${multi.length} dílků: <b style="color:#16a34a">${sure} jistých</b>, <b style="color:var(--accent)">${unsure} nejistých</b>. Zkontroluj a odškrtni, co nesedí.`;
+  $('#multiAdd').disabled = false;
 }
 // „kam s tím“ pro rozpoznaný dílek
 const whereHtml = matches => { const p = matches.find(x => qtyOf(x) > 0) || matches[0]; return p ? `<span class="where">Patří do: ${esc(suggestLoc(p).loc.replace(SEP, ' › '))}</span>` : ''; };
