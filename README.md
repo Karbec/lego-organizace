@@ -47,13 +47,15 @@ Zařízení si přihlášení pamatuje, odhlásit se jde v *⋯*.
 Spustí `server.py` na portu 8765. Evidence se ukládá do `evidence.json` a telefon ve stejné Wi-Fi
 ji vidí na adrese, kterou server vypíše. QR kódy na štítcích pak vedou na tuto adresu.
 
-### Hotspot z počítače (když telefon nemůže do stejné Wi-Fi)
+### Hotspot z počítače (telefon se připojí a stránka se otevře sama)
 ```bash
 ./hotspot.sh start
 ```
-Zeptá se na heslo, vytvoří Wi-Fi síť `LEGO-dilky` (2,4 GHz) a spustí server; stránka je na `http://10.42.0.1:8765/`.
-Wi-Fi karta pak neslouží k připojení k internetu – internet má počítač (i telefon přes hotspot) jen přes kabel.
-`./hotspot.sh stop` hotspot vypne a vrátí původní Wi-Fi.
+Vytvoří **otevřenou** Wi-Fi síť `LEGO-dilky` (bez hesla, 2,4 GHz) a spustí server. Po připojení telefon sám
+otevře okno se stránkou (jako přihlášení v hotelové Wi-Fi). V okně klepni na *Pokračovat v prohlížeči* a otevři
+`http://10.42.0.1:8765/` v Chrome/Safari – tam funguje kamera i instalace aplikace.
+Skript potřebuje sudo (přesměrování kontrolních adres telefonu). Internet má počítač i telefon přes kabel.
+Síť je bez hesla – připojit se může kdokoli v dosahu. `./hotspot.sh stop` vše vypne a vrátí původní Wi-Fi.
 
 ## Aplikace v telefonu a offline
 Na GitHub Pages jde stránku nainstalovat jako aplikaci (*⋯ → Nainstalovat aplikaci*, na iPhonu

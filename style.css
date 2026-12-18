@@ -137,6 +137,10 @@ dt{color:var(--muted)}dd{margin:0}
 .score{font-size:12px;color:var(--muted)}
 .tag{font-size:11px;background:var(--chip);border-radius:4px;padding:1px 5px;margin-left:4px}
 
+/* otevřeno z hotspotu */
+.portalbar{background:var(--chip);border:1px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.portalbar span{flex:1;min-width:200px}
+
 /* průvodce postupem */
 .guide{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:var(--shadow)}
 .guide .gh{display:flex;align-items:center;gap:10px;cursor:pointer}

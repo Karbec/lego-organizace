@@ -13,6 +13,18 @@ FEEDBACK = os.path.join(ROOT, 'feedback')
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 lock = threading.Lock()
 
+# Hotspot jako „přihlašovací síť“: telefon po připojení zkouší tyto adresy; dokud odpovídáme přesměrováním,
+# sám otevře okno se stránkou. Po „Pokračovat v prohlížeči“ už odpovídáme jako běžný internet.
+PROBE_OK = {
+    '/generate_204': (204, ''), '/gen_204': (204, ''),
+    '/hotspot-detect.html': (200, '<HTML><HEAD><TITLE>Success</TITLE></HEAD><BODY>Success</BODY></HTML>'),
+    '/library/test/success.html': (200, '<HTML><HEAD><TITLE>Success</TITLE></HEAD><BODY>Success</BODY></HTML>'),
+    '/connecttest.txt': (200, 'Microsoft Connect Test'), '/ncsi.txt': (200, 'Microsoft NCSI'),
+    '/success.txt': (200, 'success\n'), '/canonical.html': (200, '<meta http-equiv="refresh" content="0;url=https://support.mozilla.org/kb/captive-portal"/>'),
+    '/check_network_status.txt': (200, 'NetworkManager is online\n'),
+}
+portal_done = {}  # IP telefonu → čas, kdy ukončil přihlašovací okno
+
 
 def lan_ip():
     """Adresa, na které počítač vidí telefon (Wi-Fi, hotspot 10.42.0.1, kabel)."""
@@ -71,7 +83,33 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def captive(self):
+        """Požadavek na cizí adresu (kontrola připojení telefonu přesměrovaná hotspotem)?"""
+        host = self.headers.get('Host', '').split(':')[0].lower()
+        if not host or host == 'localhost' or re.fullmatch(r'[\d.]+', host):
+            return False
+        ip = self.client_address[0]
+        path = self.path.split('?')[0]
+        if time.time() - portal_done.get(ip, 0) < 12 * 3600 and path in PROBE_OK:
+            code, body = PROBE_OK[path]
+            data = body.encode()
+            self.send_response(code)
+            self.send_header('Content-Type', 'text/html' if body.startswith('<') else 'text/plain')
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return True
+        local = self.connection.getsockname()[0]  # adresa, na kterou se telefon připojil (10.42.0.1)
+        self.send_response(302)
+        self.send_header('Location', f'http://{local}:{PORT}/?portal=1')
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Length', '0')
+        self.end_headers()
+        return True
+
     def do_GET(self):
+        if self.captive():
+            return
         if self.path == '/api/store':
             with lock:
                 return self.send_json(load())
@@ -135,6 +173,9 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json({'error': str(e)}, 502)
 
     def do_POST(self):
+        if self.path == '/api/portal-done':
+            portal_done[self.client_address[0]] = time.time()
+            return self.send_json({'ok': True})
         if self.path == '/api/feedback':
             return self.save_feedback()
         if self.path.split('?')[0] == '/api/recognize':

@@ -1575,5 +1575,22 @@ addEventListener('online', () => ghOn() && ghFlush());
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pending.size) { clearTimeout(ghTimer); ghFlush(); } });
 setInterval(() => (online || ghOn()) && document.visibilityState === 'visible' && sync(), 20000);
 
+// ---------- otevřeno z hotspotu (okno „přihlásit se k síti“) ----------
+if (/[?&]portal=1/.test(location.search)) {
+  const bar = document.createElement('div');
+  bar.className = 'portalbar';
+  const url = location.origin + location.pathname;
+  bar.innerHTML = `<span>Otevřeno z hotspotu LEGO-dilky. Kamera a instalace aplikace fungují až v prohlížeči.</span>
+    <button class="btn primary" id="portalDone">${ICON('check')}Pokračovat v prohlížeči</button>`;
+  $('main').prepend(bar);
+  history.replaceState(null, '', location.pathname + location.hash);
+  $('#portalDone').onclick = async () => {
+    try { await fetch('api/portal-done', { method: 'POST' }); } catch {}
+    bar.innerHTML = `<span>Hotovo. Teď otevři v prohlížeči (Chrome / Safari) adresu <b>${esc(url)}</b> – můžeš ji zkopírovat.</span>
+      <button class="btn" id="portalCopy">Kopírovat adresu</button>`;
+    $('#portalCopy').onclick = () => navigator.clipboard?.writeText(url).then(() => { $('#portalCopy').textContent = 'Zkopírováno'; }, () => {});
+  };
+}
+
 render();
 sync().finally(route);
