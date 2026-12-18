@@ -90,7 +90,9 @@ class Handler(SimpleHTTPRequestHandler):
             return False
         ip = self.client_address[0]
         path = self.path.split('?')[0]
-        if time.time() - portal_done.get(ip, 0) < 12 * 3600 and path in PROBE_OK:
+        done = time.time() - portal_done.get(ip, 0) < 12 * 3600
+        print(f'Kontrola připojení z {ip}: {host}{path} → {"síť v pořádku" if done and path in PROBE_OK else "přesměrování na stránku"}', flush=True)
+        if done and path in PROBE_OK:
             code, body = PROBE_OK[path]
             data = body.encode()
             self.send_response(code)

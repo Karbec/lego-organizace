@@ -1088,6 +1088,19 @@ async function recognizeMode(file) {
         <span class="row"><button class="btn" data-i="${i}" data-a="open">Otevřít</button><button class="btn" data-i="${i}" data-a="plus"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>1</button></span></div>`;
     }).join('');
     $('#camRes').hidden = false; $('#camMore').hidden = camViews.length >= 4;
+    if (!extra) {
+      // na fotce je víc dílků? nabídni rozpoznat všechny
+      try {
+        const objs = detectObjects(await createImageBitmap(file, { imageOrientation: 'from-image' }));
+        if (objs.length >= 3) {
+          const hint = document.createElement('button');
+          hint.className = 'btn primary'; hint.style.marginTop = '8px';
+          hint.innerHTML = `${ICON('layers')}Na fotce je asi ${objs.length} dílků – rozpoznat všechny`;
+          hint.onclick = () => { $('#camMode [data-mode=many]').click(); recognize(file); };
+          $('#camStatus').append(document.createElement('br'), hint);
+        }
+      } catch {}
+    }
   } catch (err) {
     $('#camStatus').textContent = 'Rozpoznání selhalo (' + err.message + '). Jsi připojený k internetu?';
   }
@@ -1107,80 +1120,191 @@ $('#camRes').addEventListener('click', e => {
 });
 
 // ---------- hromadné rozpoznání: najde dílky na fotce a rozpozná každý zvlášť ----------
-// Dílky leží na jednobarevném podkladu: barvu podkladu odhadne z okrajů fotky, vše výrazně
-// odlišné je dílek, sousední body spojí do oblastí a z každé oblasti udělá výřez.
-function detectObjects(bmp) {
-  const k = Math.min(1, 480 / Math.max(bmp.width, bmp.height));
-  const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+// Pozadí nemusí být jednobarevné (stůl, dřevo, stín): každý bod se porovná s rozmazaným okolím
+// (místní pozadí), práh se zvolí automaticky (Otsu), drobný šum se odfiltruje a souvislé oblasti
+// se stanou výřezy. Velké oblasti dotýkající se okraje (myš, hrana stolu, stín) se zahodí.
+function boxBlur(src, w, h, r, mask) {
+  // průměr v okně (2r+1)² přes sumovanou tabulku; s maskou se počítají jen body pozadí
+  const W = w + 1, sum = new Float64Array(W * (h + 1)), cnt = new Float64Array(W * (h + 1)), out = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) {
+    let rs = 0, rc = 0;
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x, m = mask ? mask[i] : 1;
+      rs += src[i] * m; rc += m;
+      sum[(y + 1) * W + x + 1] = sum[y * W + x + 1] + rs; cnt[(y + 1) * W + x + 1] = cnt[y * W + x + 1] + rc;
+    }
+  }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const x0 = Math.max(0, x - r), x1 = Math.min(w, x + r + 1), y0 = Math.max(0, y - r), y1 = Math.min(h, y + r + 1);
+    const S = sum[y1 * W + x1] - sum[y0 * W + x1] - sum[y1 * W + x0] + sum[y0 * W + x0];
+    const C = cnt[y1 * W + x1] - cnt[y0 * W + x1] - cnt[y1 * W + x0] + cnt[y0 * W + x0];
+    out[y * w + x] = C > 0 ? S / C : NaN;
+  }
+  return out;
+}
+function morph(m, w, h, dilate) {
+  const o = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let v = dilate ? 0 : 1;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const xx = x + dx, yy = y + dy;
+      const b = xx < 0 || yy < 0 || xx >= w || yy >= h ? 0 : m[yy * w + xx];
+      if (dilate ? b : !b) { v = dilate ? 1 : 0; }
+    }
+    o[y * w + x] = v;
+  }
+  return o;
+}
+function detectObjects(bmp, debug) {
+  const k = Math.min(1, 420 / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k), n = w * h;
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(bmp, 0, 0, w, h);
   const d = ctx.getImageData(0, 0, w, h).data;
-  // podklad = medián okrajových bodů
-  const border = [];
-  for (let x = 0; x < w; x += 2) for (const y of [1, 3, h - 2, h - 4]) border.push((y * w + x) * 4);
-  for (let y = 0; y < h; y += 2) for (const x of [1, 3, w - 2, w - 4]) border.push((y * w + x) * 4);
-  const med = ch => { const v = border.map(i => d[i + ch]).sort((a, b) => a - b); return v[v.length >> 1]; };
-  const bg = [med(0), med(1), med(2)], bgMean = (bg[0] + bg[1] + bg[2]) / 3;
-  const noise = border.reduce((s, i) => s + Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]), 0) / border.length / 3;
-  const T = Math.max(26, noise * 3 + 10);
-  // popředí: jiný odstín, nebo výrazně jiný jas (slabý stín se nepočítá)
-  let fg = new Uint8Array(w * h);
-  for (let i = 0, j = 0; j < w * h; i += 4, j++) {
-    const m = (d[i] + d[i + 1] + d[i + 2]) / 3;
-    const chroma = Math.max(Math.abs(d[i] - m - bg[0] + bgMean), Math.abs(d[i + 1] - m - bg[1] + bgMean), Math.abs(d[i + 2] - m - bg[2] + bgMean));
-    fg[j] = chroma > T || Math.abs(m - bgMean) > Math.max(T * 1.8, 55) ? 1 : 0;
-  }
-  // rozšíření o 2 body, aby se díry a otvory v dílku nerozpadly na kusy
+  const ch = [0, 1, 2].map(o => { const a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = d[i * 4 + o]; return a; });
+  const R = Math.round(Math.max(w, h) / 9);
+  // 1) místní pozadí, 2) znovu bez bodů, které vypadají jako dílky
+  let mask = null, diff = new Float32Array(n), T = 30;
   for (let pass = 0; pass < 2; pass++) {
-    const n = fg.slice();
-    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
-      const j = y * w + x;
-      if (!fg[j] && (fg[j - 1] || fg[j + 1] || fg[j - w] || fg[j + w])) n[j] = 1;
+    const bg = ch.map(a => boxBlur(a, w, h, R, mask));
+    for (let i = 0; i < n; i++) {
+      const dr = ch[0][i] - bg[0][i], dg = ch[1][i] - bg[1][i], db = ch[2][i] - bg[2][i];
+      const lum = (dr + dg + db) / 3;
+      // barevný rozdíl váží víc než jas (stín a kresba dřeva mění hlavně jas)
+      diff[i] = isNaN(dr) ? 0 : Math.hypot(dr - lum, dg - lum, db - lum) * 1.6 + Math.abs(lum) * 0.8;
     }
-    fg = n;
+    // Otsu
+    const hist = new Float64Array(256); for (let i = 0; i < n; i++) hist[Math.min(255, diff[i] | 0)]++;
+    let sumAll = 0; for (let t = 0; t < 256; t++) sumAll += t * hist[t];
+    let wB = 0, sB = 0, best = 0;
+    for (let t = 0; t < 256; t++) {
+      wB += hist[t]; if (!wB) continue; const wF = n - wB; if (!wF) break;
+      sB += t * hist[t]; const mB = sB / wB, mF = (sumAll - sB) / wF, v = wB * wF * (mB - mF) ** 2;
+      if (v > best) { best = v; T = t; }
+    }
+    // práh z šumu pozadí (medián + 4 × MAD) – Otsu sám bývá u výrazně barevných dílků moc vysoko a bílé/šedé by vypadly
+    const sorted = Float32Array.from(diff).sort(), med = sorted[n >> 1];
+    const mad = Float32Array.from(diff, v => Math.abs(v - med)).sort()[n >> 1];
+    const tNoise = Math.min(60, Math.max(18, med + 6 * 1.4826 * mad));
+    T = Math.min(Math.max(T, 18), tNoise);
+    mask = new Uint8Array(n); for (let i = 0; i < n; i++) mask[i] = diff[i] > T ? 0 : 1; // 1 = pozadí
   }
+  let fg = new Uint8Array(n); for (let i = 0; i < n; i++) fg[i] = mask[i] ? 0 : 1;
+  fg = morph(morph(fg, w, h, false), w, h, true);           // otevření: pryč zrnitý šum
+  fg = morph(morph(fg, w, h, true), w, h, false);           // uzavření: díry v dílku (malé, ať se nespojí sousedé)
   // souvislé oblasti
-  const seen = new Uint8Array(w * h), boxes = [], stack = [];
-  for (let s0 = 0; s0 < w * h; s0++) {
+  // vyhlazené barvy; sousední body se spojí jen při podobné barvě → dotýkající se dílky různých barev se oddělí
+  const sm = ch.map(a => boxBlur(a, w, h, 1, null));
+  // bod se přidá, když se barvou blíží průměru dosud nalezené oblasti (ne jen sousedovi – přes přechody by se oblast „přelila“)
+  let mR = 0, mG = 0, mB = 0;
+  const similar = (i, j) => Math.abs(sm[0][j] - mR) + Math.abs(sm[1][j] - mG) + Math.abs(sm[2][j] - mB) < 100;
+  const seen = new Uint8Array(n), label = new Int32Array(n), boxes = [], stack = [];
+  let nextId = 0;
+  for (let s0 = 0; s0 < n; s0++) {
     if (!fg[s0] || seen[s0]) continue;
-    let x0 = w, y0 = h, x1 = 0, y1 = 0, area = 0;
+    let x0 = w, y0 = h, x1 = 0, y1 = 0, area = 0, cr = 0, cg = 0, cb = 0, border = 0, sr = 0, sg = 0, sb = 0;
+    const id = ++nextId;
+    mR = sm[0][s0]; mG = sm[1][s0]; mB = sm[2][s0];
     stack.push(s0); seen[s0] = 1;
     while (stack.length) {
       const j = stack.pop(), x = j % w, y = (j / w) | 0;
+      label[j] = id; cr += d[j * 4]; cg += d[j * 4 + 1]; cb += d[j * 4 + 2];
+      sr += sm[0][j]; sg += sm[1][j]; sb += sm[2][j];
+      if (x <= 2 || y <= 2 || x >= w - 3 || y >= h - 3) border++;
       area++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-      for (const n of [j - 1, j + 1, j - w, j + w]) {
-        if (n >= 0 && n < w * h && fg[n] && !seen[n] && Math.abs((n % w) - x) <= 1) { seen[n] = 1; stack.push(n); }
-      }
+      if ((area & 31) === 0) { mR = sr / area; mG = sg / area; mB = sb / area; } // průběžný průměr barvy
+      if (x > 0 && fg[j - 1] && !seen[j - 1] && similar(j, j - 1)) { seen[j - 1] = 1; stack.push(j - 1); }
+      if (x < w - 1 && fg[j + 1] && !seen[j + 1] && similar(j, j + 1)) { seen[j + 1] = 1; stack.push(j + 1); }
+      if (y > 0 && fg[j - w] && !seen[j - w] && similar(j, j - w)) { seen[j - w] = 1; stack.push(j - w); }
+      if (y < h - 1 && fg[j + w] && !seen[j + w] && similar(j, j + w)) { seen[j + w] = 1; stack.push(j + w); }
     }
-    const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
-    if (area < w * h * 0.0012 || bw < 6 || bh < 6 || bw * bh > w * h * 0.7) continue;
-    boxes.push({ x0, y0, x1, y1 });
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1, touches = (x0 <= 2) + (y0 <= 2) + (x1 >= w - 3) + (y1 >= h - 3);
+    if (debug && area >= n * 0.0006) debug.push({ comp: id, x0, y0, x1, y1, area, touches, border, col: [cr / area, cg / area, cb / area].map(Math.round) });
+    if (area < n * 0.0006 || Math.max(bw, bh) < 8) continue;           // šum
+    if (bw * bh > n * 0.45) continue;                                     // celé pozadí
+    if (touches && border > Math.max(25, 0.35 * Math.max(bw, bh) * 3)) continue; // leží podél okraje: myš, hrana stolu, stín
+    boxes.push({ x0, y0, x1, y1, area, ids: [id], col: [cr / area, cg / area, cb / area] });
   }
-  // sloučí výrazně překrývající se obdélníky (dílek rozdělený stínem nebo odleskem)
+  // kousky téhož dílku (bílý nosník rozdělený otvory): blízko u sebe a stejné barvy → spojit
+  const near = (a, b, gap) => a.x0 - gap <= b.x1 && b.x0 - gap <= a.x1 && a.y0 - gap <= b.y1 && b.y0 - gap <= a.y1;
+  const sameCol = (a, b) => Math.hypot(a.col[0] - b.col[0], a.col[1] - b.col[1], a.col[2] - b.col[2]) < 60;
   for (let merged = true; merged;) {
     merged = false;
-    for (let i = 0; i < boxes.length && !merged; i++) for (let j = i + 1; j < boxes.length; j++) {
+    outer: for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
       const a = boxes[i], b = boxes[j];
-      const ix = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), iy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
-      const small = Math.min((a.x1 - a.x0) * (a.y1 - a.y0), (b.x1 - b.x0) * (b.y1 - b.y0));
-      if (ix > 0 && iy > 0 && ix * iy > small * 0.3) {
-        boxes[i] = { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) };
-        boxes.splice(j, 1); merged = true; break;
+      if (!near(a, b, 3) || !sameCol(a, b)) continue;
+      // jen když se opravdu dotýkají body (ne jen obdélníky): hledej sousední pixely obou oblastí
+      let touch = false;
+      const xs = Math.max(a.x0, b.x0) - 3, xe = Math.min(a.x1, b.x1) + 3, ys = Math.max(a.y0, b.y0) - 3, ye = Math.min(a.y1, b.y1) + 3;
+      for (let y = Math.max(0, ys); y <= Math.min(h - 1, ye) && !touch; y++) for (let x = Math.max(0, xs); x <= Math.min(w - 1, xe) && !touch; x++) {
+        if (!a.ids.includes(label[y * w + x])) continue;
+        for (let dy = -3; dy <= 3 && !touch; dy++) for (let dx = -3; dx <= 3; dx++) {
+          const yy = y + dy, xx = x + dx;
+          if (yy >= 0 && yy < h && xx >= 0 && xx < w && b.ids.includes(label[yy * w + xx])) { touch = true; break; }
+        }
       }
+      if (!touch) continue;
+      const A = a.area + b.area;
+      boxes[i] = { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1), area: A,
+        ids: a.ids.concat(b.ids), col: a.col.map((v, q) => (v * a.area + b.col[q] * b.area) / A) };
+      boxes.splice(j, 1); merged = true; break outer;
     }
   }
-  // zpět do rozlišení fotky, s okrajem
+  // malý kousek ležící celý uvnitř většího dílku (odlesk, rozdělený bílý nosník) se k němu přidá;
+  // šikmé dlouhé dílky se jen překrývají obdélníkem, ty zůstanou zvlášť
+  boxes.sort((a, b) => b.area - a.area);
+  for (let i = boxes.length - 1; i > 0; i--) {
+    const b = boxes[i];
+    const host = boxes.slice(0, i).find(a => {
+      const ix = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), iy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+      return ix > 0 && iy > 0 && ix * iy > (b.x1 - b.x0) * (b.y1 - b.y0) * 0.85 && b.area < a.area * 0.25 && sameCol(a, b);
+    });
+    if (host) { host.x0 = Math.min(host.x0, b.x0); host.y0 = Math.min(host.y0, b.y0); host.x1 = Math.max(host.x1, b.x1); host.y1 = Math.max(host.y1, b.y1); host.ids = host.ids.concat(b.ids); boxes.splice(i, 1); }
+  }
+  if (debug) {
+    const mc = document.createElement('canvas'); mc.width = w; mc.height = h; const mx = mc.getContext('2d'), im = mx.createImageData(w, h);
+    for (let i = 0; i < n; i++) { const v = fg[i] ? 255 : Math.min(255, diff[i] * 2); im.data[i * 4] = v; im.data[i * 4 + 1] = fg[i] ? 0 : v; im.data[i * 4 + 2] = fg[i] ? 0 : v; im.data[i * 4 + 3] = 255; }
+    mx.putImageData(im, 0, 0);
+    debug.push({ T, tNoiseInfo: true, R, w, h, fgShare: fg.reduce((a, b) => a + b, 0) / n, mask: mc.toDataURL() });
+  }
   const rows = Math.max(1, h / 6);
   return boxes.sort((a, b) => Math.floor(a.y0 / rows) - Math.floor(b.y0 / rows) || a.x0 - b.x0).slice(0, 40).map(b => {
-    const pad = Math.max(10, 0.15 * Math.max(b.x1 - b.x0, b.y1 - b.y0)) / k;
+    const pad = Math.max(6, 0.12 * Math.max(b.x1 - b.x0, b.y1 - b.y0)) / k;
     const x = Math.max(0, b.x0 / k - pad), y = Math.max(0, b.y0 / k - pad);
-    return { x, y, w: Math.min(bmp.width, b.x1 / k + pad) - x, h: Math.min(bmp.height, b.y1 / k + pad) - y };
+    const box = { x, y, w: Math.min(bmp.width, b.x1 / k + pad) - x, h: Math.min(bmp.height, b.y1 / k + pad) - y };
+    // maska jen tohoto dílku (rozšířená o 3 body), ať ve výřezu nejsou sousední dílky
+    const mx0 = Math.floor(x * k), my0 = Math.floor(y * k), mw = Math.ceil(box.w * k) + 1, mh = Math.ceil(box.h * k) + 1;
+    const mc = document.createElement('canvas'); mc.width = mw; mc.height = mh;
+    const mctx = mc.getContext('2d'), mi = mctx.createImageData(mw, mh), ids = new Set(b.ids);
+    for (let yy = 0; yy < mh; yy++) for (let xx = 0; xx < mw; xx++) {
+      let on = 0;
+      for (let dy = -3; dy <= 3 && !on; dy++) for (let dx = -3; dx <= 3; dx++) {
+        const X = mx0 + xx + dx, Y = my0 + yy + dy;
+        if (X >= 0 && Y >= 0 && X < w && Y < h && ids.has(label[Y * w + X])) { on = 1; break; }
+      }
+      mi.data[(yy * mw + xx) * 4 + 3] = on ? 255 : 0;
+    }
+    mctx.putImageData(mi, 0, 0);
+    box.mask = mc; box.maskScale = k; box.maskOrigin = [mx0, my0];
+    return box;
   });
 }
+window.__detect = detectObjects; // pro ladění
 function cropBlob(bmp, b, max = 640) {
   const k = Math.min(1, max / Math.max(b.w, b.h));
   const c = document.createElement('canvas'); c.width = Math.round(b.w * k); c.height = Math.round(b.h * k);
-  c.getContext('2d').drawImage(bmp, b.x, b.y, b.w, b.h, 0, 0, c.width, c.height);
+  const cx = c.getContext('2d');
+  cx.drawImage(bmp, b.x, b.y, b.w, b.h, 0, 0, c.width, c.height);
+  if (b.mask) {
+    // okolí dílku vybělit (sousední dílky by mátly rozpoznávání)
+    const s = k / b.maskScale, [mx0, my0] = b.maskOrigin;
+    cx.globalCompositeOperation = 'destination-in';
+    cx.imageSmoothingEnabled = true;
+    cx.drawImage(b.mask, (mx0 - b.x * b.maskScale) * s, (my0 - b.y * b.maskScale) * s, b.mask.width * s, b.mask.height * s);
+    cx.globalCompositeOperation = 'destination-over';
+    cx.fillStyle = '#f4f4f4'; cx.fillRect(0, 0, c.width, c.height);
+    cx.globalCompositeOperation = 'source-over';
+  }
   return new Promise(res => c.toBlob(bl => res({ blob: bl, url: c.toDataURL('image/jpeg', 0.7) }), 'image/jpeg', 0.9));
 }
 function drawOverlay(bmp, boxes) {
@@ -1216,7 +1340,7 @@ async function recognizeMany(file) {
       const m = multi[next++];
       try { const r = await predict(m.blob); m.colors = r.colors; m.items = rerank(r).slice(0, 5).map(x => x.it); } catch { m.items = []; }
       if (!m.items.length) m.inc = false;
-      else { m.inc = m.items[0].score >= 0.4; m.part = defaultPartId(m.items[0], m.colors); }
+      else { m.inc = m.items[0].score >= 0.6; m.part = defaultPartId(m.items[0], m.colors); } // nejisté výsledky nezaškrtávat
       done++; status(); renderMultiRow(multi.indexOf(m));
     }
   };
